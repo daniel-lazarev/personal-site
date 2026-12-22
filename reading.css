@@ -1,0 +1,75 @@
+/* Illustrated research and compact citation layout */
+#compactMode{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;padding:5px 13px;font-size:.9rem;line-height:1.5}
+#compactMode svg{width:17px;height:17px}
+#compactMode:not([aria-pressed=true]){background:#ffffff90}
+#compactMode:not([aria-pressed=true]):hover{background:white}
+.paper{padding-block:23px}
+.paper.listed{grid-template-columns:84px minmax(0,1fr);padding-block:27px}
+.paper .pubtext{min-width:0;overflow-wrap:anywhere}
+.paper .authors{font-size:.9rem;margin:6px 0;line-height:1.47}
+.paper .synopsis{color:#30494b;font-size:1rem;line-height:1.57;margin:10px 0 8px;max-width:74ch;text-wrap:pretty}
+.paper .tools{margin-top:9px}
+.plot{display:block;position:relative;overflow:hidden;background:#eff5f2;border:1px solid #d8e4de;border-radius:10px;padding:0;width:100%;cursor:zoom-in;align-self:start}
+.plot img,.captionedit img{display:block;width:100%;height:auto}
+.plot img{transition:transform .3s}
+.plot:hover img,.plot:focus-visible img{transform:scale(1.04)}
+.plot span{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;background:#ffffffde;border:1px solid #bfd2cc9e;border-radius:50%;padding:4px}
+.plot svg{width:14px;height:14px;stroke-width:2px}
+.compact .paper{padding-block:15px}
+.compact :is(.plot,.synopsis){display:none}
+.captionedit{display:grid;grid-template-columns:24% 1fr;gap:20px;align-items:center}
+.captionedit img{border-radius:8px;margin-top:32px}
+.explanation{padding:clamp(20px,3.1vw,32px);width:min(92%,740px)}
+.explanation h2{font-size:clamp(1.4rem,2.65vw,2rem);line-height:1.14;letter-spacing:-.025em;margin:13px 0 18px}
+.explanation .kicker{margin:0}
+.explanation button{padding:4px 12px}
+.explanation img{display:block;width:100%;height:auto;max-height:46dvh;object-fit:contain;border-radius:9px}
+.explanation p{font-size:1.03rem;line-height:1.55;margin-top:17px;color:#30494b}
+.explanation .tools{margin-top:13px}
+body:has(dialog[open]){overflow:hidden}
+.writingmast .wrap{padding:42px 0 0}
+#postLang{width:auto;margin:0}
+.reading .kicker,.shelf .kicker{font:600 .83rem/1.4 var(--sans);letter-spacing:.09em}
+.reading[dir=rtl] .kicker,.shelf [dir=rtl] .kicker{text-align:right}
+@media(min-width:651px){
+#panel-research:not(.compact) .illustrated{display:grid;grid-template-columns:minmax(0,1fr) clamp(175px,16.6vw,215px);gap:clamp(16px,2vw,30px)}
+#panel-research:not(.compact) .illustrated.listed{grid-template-columns:clamp(60px,6.5vw,80px) minmax(0,1fr) clamp(183px,21vw,253px);gap:clamp(15px,2vw,28px)}
+.plot{margin-top:4px}
+.listed .plot{margin-top:8px}
+}
+@media(min-width:791px) and (max-width:1040px){
+#panel-research:not(.compact) .program .illustrated{grid-template-columns:minmax(0,1fr) 31%;gap:15px}
+.program .paper h4{font-size:1.26rem}
+}
+@media(max-width:650px){
+.listed .pubtext{display:contents}
+.paper.listed{display:block}
+.pubyear{display:inline;font:600 .94rem var(--sans)}
+.listed .pubtext small{display:inline;margin-inline-start:10px}
+.listed h4{margin-top:6px}
+.paper .plot{width:min(100%,268px);margin:17px auto 0}
+.paper,.paper.listed{padding-block:20px}
+#compactMode{gap:5px;padding:5px 10px;font-size:.83rem}
+.viewtabs{gap:0 16px}
+.writingmast .wrap{padding:28px 0 0}
+.writingmast .viewtabs{display:grid;grid-template-columns:max-content 1fr;gap:0 23px;padding-bottom:8px}
+.writingmast .viewtabs a{width:fit-content;padding:9px 0 6px;font-size:clamp(.82rem,3.95vw,1rem);border-width:2px}
+nav a[href="#home"]{display:block}
+nav a{font-size:clamp(.83rem,3.8vw,.98rem)}
+}
+@media(max-width:380px){
+.viewtabs{gap:0 10px}
+.viewtabs a{font-size:.91rem}
+#compactMode svg{display:none}
+#compactMode{font-size:.78rem;padding:5px 9px}
+}
+.photopicker{border-top:1px solid var(--rule);padding:28px 0;margin-top:34px;display:flex;gap:24px;flex-wrap:wrap}
+.photopicker>div{flex:1 1 300px}
+.photopicker .toolbar{justify-content:start;gap:10px 16px;margin-top:14px}
+.photopicker img,figure img{aspect-ratio:1;object-fit:cover;object-position:50% 35%;border-radius:50%}
+@media(max-width:365px){.writingmast .viewtabs{column-gap:12px}.writingmast .viewtabs a{font-size:.8rem}}
+
+.projectRow img,.plot img,.explanation img{object-fit:contain}
+
+.program h3.programTopic{font-size:1.05rem;text-transform:none;letter-spacing:0;margin:1.35rem 0 .3rem}
+.programTopic+.lead{margin-top:.25rem}

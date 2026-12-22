@@ -1,0 +1,811 @@
+{
+  "introduction": "I’m a mathematician and physician studying entropy and how we represent information, using these ideas to develop mathematical and computational tools to understand biology and transform healthcare.",
+  "programs": [
+    {
+      "slug": "entropy",
+      "name": "Entropy theory",
+      "lead": "Entropy arises throughout mathematics and physics, yet the entropies used in different settings are often introduced independently. My research seeks to determine entropy from the structure of the underlying problem, to understand when it is uniquely determined, and to study how it changes when information is retained, discarded, or transferred between settings. This perspective also provides a means of identifying optimal representations of mathematical objects.",
+      "more": "For probability distributions, the way we average information and combine independent experiments can single out Shannon or Rényi entropy. A second question reverses the direction of inquiry. Given an entropy, can its extrema characterize familiar mathematical objects, such as the boundary of a manifold?"
+    },
+    {
+      "slug": "representations",
+      "name": "Representation learning",
+      "lead": "The way information is recorded need not reflect the structure of the system it describes. I develop mathematical and computational methods for identifying representations that preserve the relevant information while revealing the underlying structure. A central theme is the use of entropy to determine which representations are optimal for a given question, rather than relying on the amount of variance they explain alone.",
+      "more": "A low-rank approximation determines a subspace but leaves a choice of coordinates within it. GUIDE uses the entropy of the maps into and out of this space to choose a basis. The resulting weights connect each latent feature to both the inputs and the outputs."
+    },
+    {
+      "slug": "genetics",
+      "name": "Statistical genetics & computational biology",
+      "lead": "Complex traits and diseases arise through multiple, often overlapping biological mechanisms. My research uses large-scale genetic association studies to infer the latent structure underlying these associations, distinguish contributions to disease, and learn representations that can be used to study new traits. The aim is to move from associations between genetic variants and measured phenotypes toward a more mechanistic understanding of human biology.",
+      "more": "In human genetics, we decompose matrices of genetic associations to identify patterns shared across traits. In viral evolution, we model mutation as diffusion over a network of genotypes and infer the changing constraints needed to account for the observed frequencies.",
+      "biologyLead": "I develop mathematical models that allow us to infer underlying biological structure and dynamics directly from data. My work combines information theory, statistical learning and stochastic processes to study how complex biological systems are organized and how they evolve under changing constraints. An important goal is to make the learned representations and inferred dynamics interpretable, so that they can inform biological investigation."
+    },
+    {
+      "slug": "medicine",
+      "name": "Precision medicine",
+      "lead": "An individual’s disease risk may reflect several biological processes, while a treatment may act on only one of them. I develop computational methods for learning genetic and biological profiles tailored to specific clinical questions. The goal is to identify patients most likely to benefit from an intervention, improve the design of clinical trials, and ultimately use a more mechanistic understanding of disease to guide care.",
+      "more": "A risk score can combine variants acting through many pathways. A treatment may target only one of them. We can build scores for individual pathways, then test in randomized data whether treatment effects differ across the groups those scores identify."
+    },
+    {
+      "slug": "earlier",
+      "name": "Earlier work",
+      "lead": "My earlier work explored mathematical questions in fluid dynamics, electrostatics and experimental physics. These projects share an interest in understanding what can be inferred about the structure and behavior of a physical system from the equations and measurements available to us.",
+      "more": "In atomic force microscopy we studied how the geometry and charge of a ring shape the signal measured by a probe. In fluid dynamics we asked whether the rate of entropy production can help select a distribution of particle velocities."
+    }
+  ],
+  "papers": [
+    {
+      "id": "structural",
+      "title": "A Structural Characterization of Entropy Functionals",
+      "authors": "D. Lazarev",
+      "type": "preprint",
+      "year": 2026,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2608.13917",
+      "programs": [
+        "entropy"
+      ],
+      "fields": [
+        "Mathematics"
+      ],
+      "links": [],
+      "month": 8,
+      "summary": "I study which choices of generalized mean give rise to admissible statistical entropy functionals, addressing a question posed by Rényi in 1961. The resulting characterization establishes a hierarchy of entropy families, identifies the assumptions that select Rényi and Shannon entropy, and connects the same structural conditions to data-processing inequalities for statistical divergences.",
+      "caption": "For a continuous, strictly monotone mean generator g, the outer class requires g(1/t) to be strictly convex if g increases or strictly concave if g decreases. Product additivity selects the Rényi family. Specifying the arithmetic mean as well leaves Shannon entropy up to units.",
+      "illustration": "structural"
+    },
+    {
+      "id": "stokes",
+      "title": "Stokes’ theorem as an entropy-extremizing duality",
+      "authors": "D. Lazarev",
+      "type": "preprint",
+      "year": 2025,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2509.16386",
+      "programs": [
+        "entropy"
+      ],
+      "fields": [
+        "Mathematics"
+      ],
+      "links": [],
+      "month": 9,
+      "summary": "Stokes’ theorem expresses an integral over a manifold in terms of its boundary. I investigate what distinguishes the boundary from other hypersurfaces satisfying the same integral relation. By introducing an entropy associated with the differential form and the candidate representation, I show that the boundary maximizes this entropy, giving an information-theoretic characterization of the duality.",
+      "caption": "On the unit disk, take ω = (5/4 − r²)(x dy − y dx). The integral around either circle, oriented counterclockwise, is π/2. The inner circle reproduces that number, but the outer circle bounds the entire disk and maximizes the entropy.",
+      "illustration": "stokes"
+    },
+    {
+      "id": "symmetry",
+      "title": "Information measures for entropy and symmetry",
+      "authors": "D. Lazarev",
+      "type": "preprint",
+      "year": 2023,
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2211.14857",
+      "programs": [
+        "entropy"
+      ],
+      "fields": [
+        "Mathematics"
+      ],
+      "links": [],
+      "month": 3,
+      "summary": "I study entropy and information as dual notions: information constrains a space, while entropy measures the space that remains. I introduce a normalization that extends this interpretation to continuous settings and use it to establish relationships between entropy, uniformity and symmetry on spaces equipped with group structure.",
+      "caption": "The two profiles on a circle have the same peak height. The constant profile is unchanged by rotation and has the greatest integral. The second favors some angles, reducing the volume left after normalization.",
+      "illustration": "symmetry"
+    },
+    {
+      "id": "thesis",
+      "title": "Entropy-Extremizing Representations",
+      "authors": "D. Lazarev",
+      "type": "thesis",
+      "year": 2026,
+      "venue": "MIT",
+      "url": "https://dspace.mit.edu/handle/1721.1/174628",
+      "programs": [
+        "representations"
+      ],
+      "fields": [
+        "Mathematics",
+        "Life sciences"
+      ],
+      "links": [],
+      "month": 5,
+      "summary": "My thesis develops the idea that optimal representations can arise by extremizing entropy under the structural constraints of a problem. I study this principle in mathematical settings, including geometric and stochastic representations, and develop computational methods for uncovering latent genetic structure, assessing model weights, and inferring evolutionary constraints from genomic data.",
+      "caption": "The two panels show different choices of representation. On the left, a boundary represents an integral over a region. On the right, a small set of latent features connects genetic variants to traits. Each problem specifies what a representation must preserve.",
+      "illustration": "thesis"
+    },
+    {
+      "id": "guide",
+      "title": "Entropy-minimizing representations uncover latent structure in complex genetic architectures",
+      "authors": "D. Lazarev, G. Chau, A. Bloemendal, B. Berger, C. Churchhouse and B. M. Neale",
+      "type": "accepted",
+      "year": 2027,
+      "venue": "RECOMB",
+      "url": "https://doi.org/10.2139/ssrn.6447249",
+      "programs": [
+        "genetics",
+        "representations"
+      ],
+      "fields": [
+        "Life sciences",
+        "Mathematics"
+      ],
+      "links": [
+        [
+          "Earlier bioRxiv version (2024)",
+          "https://www.biorxiv.org/content/10.1101/2024.05.03.592285v1"
+        ],
+        [
+          "GUIDE browser",
+          "https://guide-analysis.hail.is/"
+        ],
+        [
+          "Source code",
+          "https://github.com/daniel-lazarev/GUIDE"
+        ]
+      ],
+      "month": 5,
+      "summary": "We develop GUIDE, a representation-learning method that uses entropy minimization to discover latent structure in high-dimensional association data. Unlike variance-based methods, GUIDE uses higher-order information to choose how the retained structure is represented. Applied to genetic association studies, it separates interpretable patterns of association, including an APOE-centered Alzheimer’s disease component distinct from broader cholesterol-related structure.",
+      "caption": "The same synthetic data appear twice. Rotating the principal axes reveals two concentrated patterns while preserving the total variance. GUIDE uses the entropy of the model weights to choose a rotation.",
+      "illustration": "guide"
+    },
+    {
+      "id": "pleiotropy",
+      "title": "Dissecting pleiotropy to gain mechanistic insights into human disease",
+      "authors": "Y. H. Jee, Y. He, W. Lu, Y. Shi, D. Lazarev, M. J. Daly, M. P. Reeve and A. R. Martin",
+      "type": "article",
+      "year": 2026,
+      "venue": "Nature Reviews Genetics 27, 292–305 (online 2025)",
+      "url": "https://doi.org/10.1038/s41576-025-00908-0",
+      "programs": [
+        "genetics"
+      ],
+      "fields": [
+        "Life sciences",
+        "Medicine"
+      ],
+      "links": [],
+      "month": 4,
+      "summary": "Genetic variants are frequently associated with multiple traits, reflecting the complexity and interconnectedness of human biology. We review statistical and experimental approaches for disentangling these associations and discuss how they can be used to identify candidate mechanisms underlying disease. A central question is how to move from shared genetic associations to biologically meaningful and independently testable explanations.",
+      "caption": "Three groups of variants point to different processes linked to coronary artery disease. A statistical grouping suggests a mechanism. Testing it calls for independent evidence, such as tissue-specific gene expression or experimental perturbation.",
+      "illustration": "pleiotropy"
+    },
+    {
+      "id": "diffusion",
+      "title": "Constrained Diffusion as a Paradigm for Evolution with DiffEvol",
+      "authors": "D. Lazarev, A. Sappington, G. Chau, B. M. Neale, R. Zhang and B. Berger",
+      "type": "article",
+      "year": 2026,
+      "venue": "Genome Research",
+      "url": "https://doi.org/10.1101/gr.282259.126",
+      "programs": [
+        "genetics"
+      ],
+      "fields": [
+        "Life sciences"
+      ],
+      "links": [
+        [
+          "Earlier version · RECOMB 2026",
+          "https://www.biorxiv.org/content/10.64898/2026.03.10.710948"
+        ]
+      ],
+      "month": 12,
+      "summary": "We formulate evolution as diffusion through genotype space under biological, physical and environmental constraints that change over time. We develop DiffEvol to infer these constraints by inverting the diffusion dynamics directly from genomic sequence data. Applied to viral evolution, the method reveals changes in the inferred landscape of viable genotypes, including a pronounced transition coinciding with the widespread introduction of SARS-CoV-2 vaccination.",
+      "caption": "Each column is a time point and each row a genotype. Darker cells indicate higher frequencies above and stronger relative weights below. Working backward from the frequencies, we infer which genotypes are favored after accounting for mutation. This is a synthetic example of the inverse problem in DiffEvol.",
+      "illustration": "diffusion"
+    },
+    {
+      "id": "fluids",
+      "title": "Maximum entropy production as a necessary admissibility condition for the fluid Navier–Stokes and Euler equations",
+      "authors": "J. Glimm, D. Lazarev and G.-Q. G. Chen",
+      "type": "article",
+      "year": 2020,
+      "venue": "SN Applied Sciences 2, 2160",
+      "url": "https://doi.org/10.1007/s42452-020-03941-2",
+      "programs": [
+        "earlier"
+      ],
+      "fields": [
+        "Mathematics",
+        "Physical sciences"
+      ],
+      "links": [],
+      "month": 12,
+      "summary": "The equations governing fluid flow can admit multiple mathematical solutions, raising the question of which describe physical systems. We investigate entropy production as a criterion for distinguishing physically admissible solutions. Under assumptions on the particle dynamics and the physical measure in the Lagrangian description of the fluid, we establish a maximum entropy production principle.",
+      "caption": "The colored dots follow individual particles along their paths. A stationary probe samples the flow at just one location. The entropy comparison in the paper uses the particle description.",
+      "illustration": "fluids"
+    },
+    {
+      "id": "rings",
+      "title": "Charge and size of a ring in an electrolyte with atomic force microscopy",
+      "authors": "D. Lazarev and F. R. Zypman",
+      "type": "article",
+      "year": 2017,
+      "venue": "Journal of Electrostatics 87, 243–250",
+      "url": "https://doi.org/10.1016/j.elstat.2017.05.004",
+      "programs": [
+        "earlier"
+      ],
+      "fields": [
+        "Physical sciences"
+      ],
+      "links": [],
+      "month": 6,
+      "summary": "We extend the electrostatic analysis of ring samples to liquid environments, where surrounding ions partially screen the electric field. We derive the interaction between a microscope tip and a ring with different dipole configurations, providing a theoretical basis for inferring ring size, charge and electrostatic screening from force measurements.",
+      "caption": "Ions of opposite charge gather near a charged ring and weaken its electric field. The Debye length describes the scale of this screening. The positions of the ions are illustrative.",
+      "illustration": "rings"
+    },
+    {
+      "id": "microscopy",
+      "title": "Determination of size and charge of rings by atomic force microscopy",
+      "authors": "D. Lazarev and F. R. Zypman",
+      "type": "article",
+      "year": 2016,
+      "venue": "Journal of Electrostatics 83, 69–72",
+      "url": "https://doi.org/10.1016/j.elstat.2016.07.008",
+      "programs": [
+        "earlier"
+      ],
+      "fields": [
+        "Physical sciences"
+      ],
+      "links": [],
+      "month": 10,
+      "summary": "We study how the physical properties of a microscopic object can be inferred from the forces it exerts on a scanning probe. By deriving the electrostatic force between a charged ring and an atomic force microscope tip, we identify features of the force curve that allow the ring’s size and charge to be estimated.",
+      "caption": "On the falling side of this schematic force curve, the separation between the two marked readings provides a measure of ring size. The height of the peak also depends on the ring’s charge.",
+      "illustration": "microscopy"
+    },
+    {
+      "id": "entropy-0",
+      "title": "A structural theory of entropy",
+      "authors": "D. Lazarev",
+      "type": "draft",
+      "working": false,
+      "year": null,
+      "venue": "",
+      "url": "",
+      "programs": [
+        "entropy"
+      ],
+      "fields": [
+        "Mathematics"
+      ],
+      "links": [],
+      "month": null,
+      "summary": "I develop a mathematical framework for determining entropy from the structure of a problem. The theory characterizes the information needed to define entropies, the families permitted by a context, and the conditions under which they can be transferred between contexts. Applications recover and characterize entropies throughout mathematics, including Perelman’s entropy in Ricci flow, and yield new entropy comparisons and sharp inequalities for Euclidean lattices.",
+      "caption": "With dimension n and Nash entropy alone, additivity and monotonicity leave only multiples of n. Adding the first derivative in logarithmic time gives exactly −αW + sn, where W is Perelman’s entropy, α ≥ 0 and s is arbitrary. Further derivatives leave the family unchanged.",
+      "illustration": "entropy-0"
+    },
+    {
+      "id": "representations-0",
+      "title": "Model weight significance measures for latent representation models",
+      "authors": "D. Lazarev, D. Maksumov, G. Chau, S. Zhang, A. Radhakrishnan, B. M. Neale and B. Berger",
+      "type": "draft",
+      "working": false,
+      "year": null,
+      "venue": "",
+      "url": "",
+      "programs": [
+        "representations"
+      ],
+      "fields": [
+        "Mathematics"
+      ],
+      "links": [],
+      "month": null,
+      "summary": "The magnitude of a model weight alone tells us little about its significance in the context of the model. We introduce w-values, a geometric measure that evaluates a weight relative to a reference distribution of normalized model weights. This provides a mathematical basis for interpreting the internal structure of learned representations and identifying parameters that may be removed without compromising model performance.",
+      "caption": "Each point on the sphere represents a normalized vector of weights. The two shaded caps contain directions whose highlighted coordinate is at least as large in absolute value as the observed one. Their share of the surface area is the w-value.",
+      "illustration": "representations-0"
+    },
+    {
+      "id": "lgs-stat",
+      "title": "Latent genetic representations for new targets: coverage, parsimony and attainment",
+      "authors": "D. Lazarev and A. Philippakis",
+      "type": "draft",
+      "working": false,
+      "year": null,
+      "month": null,
+      "venue": "",
+      "url": "",
+      "programs": [
+        "genetics",
+        "representations"
+      ],
+      "fields": [
+        "Mathematics",
+        "Life sciences"
+      ],
+      "links": [],
+      "summary": "A genetic representation learned from existing studies can be used to study new traits, but its usefulness depends on how much of the relevant signal it contains and how efficiently that signal can be learned. We develop theoretical and statistical tools to quantify these properties, establish conditions under which entropy-minimizing representations are advantageous, and introduce methods for directing representations toward specific targets.",
+      "illustration": "lgs-stat",
+      "caption": "Both sets of four scores can explain 80% of the variance of a new target. If the scores are uncorrelated and only two can be used, the best pair covers 70% in the first set and 40% in the second. A fitted predictor may recover less. The numbers are illustrative."
+    },
+    {
+      "id": "genetics-2",
+      "title": "Decomposition of molecular GWAS enables scalable mechanism discovery across blood cell traits",
+      "authors": "J. Elenbaas, D. Lazarev, G. Chau, C. Churchhouse and B. M. Neale",
+      "type": "draft",
+      "working": false,
+      "year": null,
+      "venue": "",
+      "url": "",
+      "programs": [
+        "genetics"
+      ],
+      "fields": [
+        "Life sciences"
+      ],
+      "links": [],
+      "month": null,
+      "summary": "We investigate how genetic associations with molecular measurements can be decomposed to identify biological mechanisms contributing to complex traits. Our aim is to link patterns of molecular effects across genetic variants to their contributions to blood cell phenotypes, enabling systematic investigation of variant function and the processes underlying human genetic variation.",
+      "caption": "In this schematic, variants with similar molecular associations form groups. We can then ask how each group relates to blood cell traits. The colors identify hypothetical patterns rather than measured effects.",
+      "illustration": "genetics-2"
+    }
+  ],
+  "essays": [],
+  "mission": "Creating novel mathematics and computational tools to transform our understanding of disease and to maximize clinical impact.",
+  "highlights": [
+    {
+      "id": "entropy",
+      "label": "Entropy theory",
+      "question": "What determines the right notion of entropy?",
+      "text": "Entropy arises throughout mathematics and physics, yet the entropies used in different settings are often introduced independently. My research seeks to determine entropy from the structure of the underlying problem, to understand when it is uniquely determined, and to study how it changes when information is retained, discarded, or transferred between settings. This perspective also provides a means of identifying optimal representations of mathematical objects.",
+      "paper": "structural",
+      "publication": "",
+      "program": "entropy",
+      "experience": [
+        {
+          "key": "mit-degree",
+          "role": "PhD in Mathematics"
+        },
+        {
+          "key": "math",
+          "role": "Postdoctoral Researcher and Graduate Researcher"
+        },
+        {
+          "key": "stony",
+          "role": "Student Researcher · Mathematical physics and fluid dynamics"
+        }
+      ],
+      "secondPaper": "stokes",
+      "secondTitle": ""
+    },
+    {
+      "id": "learning",
+      "label": "Representation learning",
+      "question": "What makes a representation informative?",
+      "text": "The way information is recorded need not reflect the structure of the system it describes. I develop mathematical and computational methods for identifying representations that preserve the relevant information while revealing the underlying structure. A central theme is the use of entropy to determine which representations are optimal for a given question, rather than relying on the amount of variance they explain alone.",
+      "paper": "guide",
+      "publication": "",
+      "program": "representations",
+      "experience": [
+        {
+          "key": "mit-degree",
+          "role": "PhD in Mathematics"
+        },
+        {
+          "key": "math",
+          "role": "Postdoctoral Researcher and Graduate Researcher"
+        },
+        {
+          "key": "berger",
+          "role": "Graduate Researcher · Computation and Biology Group, Prof. Bonnie Berger"
+        },
+        {
+          "key": "broad",
+          "role": "Graduate Researcher · Neale Lab"
+        }
+      ],
+      "secondPaper": "thesis",
+      "secondTitle": ""
+    },
+    {
+      "id": "genetics",
+      "label": "Statistical genetics",
+      "question": "Why do diseases share genetic risk?",
+      "text": "Complex traits and diseases arise through multiple, often overlapping biological mechanisms. My research uses large-scale genetic association studies to infer the latent structure underlying these associations, distinguish contributions to disease, and learn representations that can be used to study new traits. The aim is to move from associations between genetic variants and measured phenotypes toward a more mechanistic understanding of human biology.",
+      "paper": "lgs-stat",
+      "publication": "",
+      "program": "genetics",
+      "experience": [
+        {
+          "key": "mit-degree",
+          "role": "PhD in Mathematics"
+        },
+        {
+          "key": "medicine",
+          "role": "MD"
+        },
+        {
+          "key": "broad",
+          "role": "Graduate Researcher · Neale Lab"
+        },
+        {
+          "key": "mgh",
+          "role": "Graduate Research Assistant · Analytic and Translational Genetics Unit (ATGU)"
+        }
+      ],
+      "secondPaper": "guide",
+      "secondTitle": ""
+    },
+    {
+      "id": "biology",
+      "label": "Computational biology",
+      "question": "Which mutations can a virus tolerate?",
+      "text": "I develop mathematical models that allow us to infer underlying biological structure and dynamics directly from data. My work combines information theory, statistical learning and stochastic processes to study how complex biological systems are organized and how they evolve under changing constraints. An important goal is to make the learned representations and inferred dynamics interpretable, so that they can inform biological investigation.",
+      "paper": "diffusion",
+      "publication": "",
+      "program": "genetics",
+      "experience": [
+        {
+          "key": "mit-degree",
+          "role": "PhD in Mathematics"
+        },
+        {
+          "key": "medicine",
+          "role": "MD"
+        },
+        {
+          "key": "berger",
+          "role": "Graduate Researcher · Computation and Biology Group, Prof. Bonnie Berger"
+        },
+        {
+          "key": "broad",
+          "role": "Associate Computational Biologist"
+        }
+      ],
+      "secondPaper": "thesis",
+      "secondTitle": ""
+    },
+    {
+      "id": "precision",
+      "label": "Precision medicine",
+      "question": "Who is most likely to benefit from a treatment?",
+      "text": "An individual’s disease risk may reflect several biological processes, while a treatment may act on only one of them. I develop computational methods for learning genetic and biological profiles tailored to specific clinical questions. The goal is to identify patients most likely to benefit from an intervention, improve the design of clinical trials, and ultimately use a more mechanistic understanding of disease to guide care.",
+      "paper": "",
+      "publication": "",
+      "program": "medicine",
+      "experience": [
+        {
+          "key": "medicine",
+          "role": "MD"
+        },
+        {
+          "key": "mit-degree",
+          "role": "PhD in Mathematics"
+        },
+        {
+          "key": "arboretum",
+          "role": "Senior Computational Scientist"
+        }
+      ],
+      "note": "At Arboretum LifeSciences, I develop genetic approaches to patient selection for clinical trials.",
+      "secondPaper": "pleiotropy",
+      "secondTitle": ""
+    }
+  ],
+  "about": [
+    {
+      "id": "mit-degree",
+      "section": "education",
+      "org": "Massachusetts Institute of Technology",
+      "dates": "2021 – 2026",
+      "logo": "marks/mit.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Doctor of Philosophy (PhD) in Mathematics",
+          "dates": "",
+          "description": ""
+        }
+      ],
+      "linkText": "Thesis · Entropy-Extremizing Representations",
+      "linkUrl": "https://dspace.mit.edu/handle/1721.1/174628",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "medicine",
+      "section": "education",
+      "org": "Stony Brook University",
+      "dates": "2018 – 2026",
+      "logo": "marks/stony-shield.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Doctor of Medicine (MD)",
+          "dates": "",
+          "description": "Renaissance School of Medicine"
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "semicha",
+      "section": "education",
+      "org": "Badatz Mekor Haim",
+      "dates": "",
+      "logo": "marks/bmh.png",
+      "scale": 100,
+      "url": "https://www.badatzqueens.org/",
+      "roles": [
+        {
+          "title": "Semicha (Yoreh Yoreh)",
+          "dates": "",
+          "description": "Learning under HaRav Eliyahu Ben-Chaim, shlit\"a"
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "yu-degree",
+      "section": "education",
+      "org": "Yeshiva University",
+      "dates": "2012 – 2016",
+      "logo": "marks/yu.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Bachelor of Arts (BA) with Honors in Mathematics and Physics",
+          "dates": "",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "Activities and societies",
+      "details": "Student Council (Sophomore & Junior Class President, Senior Justice of Student Court), CollegeEDge, Project START, YU Literacy Club, NCSY, Music Vs., Student Ambassador, Honors Adviser, Sephardi Club, Israel Club",
+      "hidden": false
+    },
+    {
+      "id": "arboretum",
+      "section": "experience",
+      "org": "Arboretum LifeSciences",
+      "dates": "Sep 2026 – Present",
+      "logo": "marks/arb-lg.png",
+      "scale": 100,
+      "url": "https://www.arboretum.bio/",
+      "roles": [
+        {
+          "title": "Senior Computational Scientist",
+          "dates": "",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "math",
+      "section": "experience",
+      "org": "MIT Department of Mathematics",
+      "dates": "2021 – 2026",
+      "logo": "marks/mit.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Postdoctoral Researcher",
+          "dates": "May 2026 – September 2026",
+          "description": ""
+        },
+        {
+          "title": "Graduate Researcher",
+          "dates": "September 2021 – May 2026",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "mgh",
+      "section": "experience",
+      "org": "Massachusetts General Hospital",
+      "dates": "Sep 2021 – Sep 2026",
+      "logo": "marks/mgh.png",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Graduate Research Assistant",
+          "dates": "",
+          "description": "Analytic and Translational Genetics Unit (ATGU)"
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "broad",
+      "section": "experience",
+      "org": "Broad Institute of MIT and Harvard",
+      "dates": "2020 – 2026",
+      "logo": "marks/broad.png",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Graduate Researcher",
+          "dates": "September 2021 – August 2026",
+          "description": "Neale Lab · Stanley Center for Psychiatric Research"
+        },
+        {
+          "title": "Associate Computational Biologist",
+          "dates": "March 2020 – September 2021",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "csail",
+      "section": "experience",
+      "org": "MIT Computer Science and Artificial Intelligence Laboratory (CSAIL)",
+      "dates": "Sep 2021 – May 2026",
+      "logo": "marks/csail.png",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Graduate Researcher",
+          "dates": "",
+          "description": "Computation and Biology Group · Prof. Bonnie Berger"
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "kochvei",
+      "section": "experience",
+      "org": "Kochvei HaShamayim",
+      "dates": "Feb 2021 – Sep 2024",
+      "logo": "marks/koch.png",
+      "scale": 100,
+      "url": "https://kochvei.org/",
+      "roles": [
+        {
+          "title": "Founder and CEO",
+          "dates": "",
+          "description": "Supporting young Jewish couples balancing family life with graduate study or the start of a career."
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "stony",
+      "section": "experience",
+      "org": "Stony Brook University",
+      "dates": "Dec 2018 – Dec 2020",
+      "logo": "marks/stony-shield.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Student Researcher",
+          "dates": "",
+          "description": "Applied Mathematics and Statistics · Mathematical physics and fluid dynamics"
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "tabc",
+      "section": "experience",
+      "org": "Torah Academy of Bergen County",
+      "dates": "Feb 2018 – Jun 2018",
+      "logo": "marks/tabc.png",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Physics Teacher",
+          "dates": "",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "hirsch",
+      "section": "experience",
+      "org": "Yeshiva Rabbi Samson Raphael Hirsch",
+      "dates": "Aug 2016 – Jun 2018",
+      "logo": "marks/yr.ico",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Science and Math Teacher",
+          "dates": "",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    },
+    {
+      "id": "yu",
+      "section": "experience",
+      "org": "Yeshiva University",
+      "dates": "2014 – 2018",
+      "logo": "marks/yu.svg",
+      "scale": 100,
+      "url": "",
+      "roles": [
+        {
+          "title": "Adjunct Instructor · Department of Physics",
+          "dates": "August 2016 – May 2018",
+          "description": ""
+        },
+        {
+          "title": "Student Researcher",
+          "dates": "",
+          "description": "Physics · Atomic force microscopy, 2015 – 2018\nMathematics · Networks and dynamical systems, 2014 – 2017"
+        },
+        {
+          "title": "Student Course Assistant · Physics",
+          "dates": "September 2015 – May 2016",
+          "description": ""
+        },
+        {
+          "title": "Peer Tutor · Physics, mathematics and chemistry",
+          "dates": "March 2015 – May 2016",
+          "description": ""
+        }
+      ],
+      "linkText": "",
+      "linkUrl": "",
+      "detailsTitle": "",
+      "details": "",
+      "hidden": false
+    }
+  ],
+  "attachments": []
+}

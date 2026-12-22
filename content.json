@@ -533,10 +533,10 @@
       "id": "semicha",
       "section": "education",
       "org": "Badatz Mekor Haim",
-      "dates": "",
-      "logo": "marks/bmh.png",
-      "scale": 100,
+      "dates": "2024",
       "url": "https://www.badatzqueens.org/",
+      "scale": 100,
+      "logo": "marks/bmh.png",
       "roles": [
         {
           "title": "Semicha (Yoreh Yoreh)",
@@ -546,8 +546,8 @@
       ],
       "linkText": "",
       "linkUrl": "",
-      "detailsTitle": "",
       "details": "",
+      "detailsTitle": "",
       "hidden": false
     },
     {

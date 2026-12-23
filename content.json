@@ -344,7 +344,20 @@
       "illustration": "genetics-2"
     }
   ],
-  "essays": [],
+  "essays": [
+    {
+      "id": "essay-1797993244432",
+      "topic": "reflections",
+      "topics": [
+        "reflections"
+      ],
+      "date": "2026-12-02",
+      "en": {
+        "title": "An Old-New Vision for Mathematics",
+        "body": "My first research project in math was related to the Navier–Stokes equations, so the recent announcements were exciting and a little nostalgic for me. I imagine they felt even more poignant to mathematicians who have spent years, and in some cases decades, working on these questions.\n\nThere’s something disorienting about seeing progress come so quickly, especially through tools many mathematicians wouldn’t have expected to bear fruit this soon. I understand the mixed feelings about that. On the whole, though, I’m hopeful and excited about what these tools could help us do and build. \n\nI believe the main challenge for mathematics is to articulate a vision for what comes next. The great problems we inherited have given the field direction, and they still matter. But solving difficult problems posed by past mathematical heroes can’t be the whole measure of what we aspire to do. We need a vision defined by looking ahead instead of looking back.\n\nIn other sciences, there is usually at least some shared sense of that larger ambition: think of the search for a “Theory of Everything” in physics, or biology’s goal of understanding life, in health and in disease. Mathematics has ambitious unification programs of its own, such as the Langlands program, but these largely concern particular parts of the field. They don’t articulate what mathematics as a whole aspires to understand.\n\nYet past mathematical heroes can still help us formulate that forward-looking vision. Hermann Weyl argued in 1930 that “mathematics is the science of the infinite,” later explaining that “the mathematician invents finite constructions by which questions are decided that by their very nature refer to the infinite. This is his glory.”\n \nFor me, a new vision for mathematics begins with this recognition: the field is more than a collection of disparate puzzles, however wonderful. It is the rigorous exploration of infinite realities. To this end, AI is replacing horseback travel with hypersonic jets. Choosing where to go and what to explore is the mathematician’s mandate."
+      }
+    }
+  ],
   "mission": "Creating novel mathematics and computational tools to transform our understanding of disease and to maximize clinical impact.",
   "highlights": [
     {

@@ -35,8 +35,19 @@
 .fileLibrary h2{font-size:2rem}
 .fileLibrary [data-files]{background:var(--teal);color:white}
 .fileHint,.fileStatus{color:var(--muted);margin:12px 0}
-.fileFilters{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:14px;margin:22px 0}
-.fileFilters>*{margin:0}
+.fileFilters{display:grid;grid-template-columns:2fr 1fr 1.1fr 1.5fr;gap:14px;margin:22px 0}
+.fileFilters>*{min-width:0;margin:0}
+dialog .writingChecks{min-width:0;padding:0;border:0;margin:16px 0}
+.writingChecks legend{padding:0;margin-bottom:5px;font-weight:600}
+.writingChecks>div{display:flex;flex-wrap:wrap;gap:4px 20px}
+.writingChecks label{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;min-height:32px}
+.writingChecks input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--teal)}
+.writingLabels a{color:inherit}
+.writingDocuments .fileDetailState{margin-top:2px;line-height:1.45}
+.library .shelf:empty{border:0}
+.library .shelf:not(:empty)+.fileLibrary{margin-top:30px}
+@media(max-width:980px){.fileFilters{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.fileFilters input,.fileFilters select[data-topic]{grid-column:1/-1}}
 .fileStatus{font-size:.96rem}
 .fileList article{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:22px;border-top:1px solid var(--rule);padding:20px 0;overflow-wrap:anywhere}
 .fileList h3{font-size:1.28rem}
@@ -48,9 +59,25 @@
 .fileBackup{justify-content:flex-start;gap:12px;padding:22px 0 8px;border-top:1px solid var(--rule)}
 .fileDialog input[type=file]{padding:15px;background:var(--tint);border-style:dashed}
 .fileDialog textarea{min-height:62px}
+.fileDetails{border-top:1px solid var(--rule);margin-top:20px;padding-top:4px}
+.fileDetails small{overflow-wrap:anywhere}
+.fileDialog .fileOption{display:flex;align-items:center;gap:9px;cursor:pointer;margin:6px 0 16px}
+.fileOption input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--teal);margin:0}
+.writingDate input{max-width:13em;margin:5px 0}
+.writingDate small{display:block;font-size:.89rem}
+.fileDetailState{display:block;font-size:.88rem;margin-top:5px}
+.writingDocuments{list-style:none;padding:0;margin:10px 0 0}
+.writingDocuments li{padding:16px 0;overflow-wrap:anywhere}
+.writingDocuments li+li{border-top:1px solid var(--rule)}
+.documentHeading{display:flex;flex-wrap:wrap;gap:3px 18px;align-items:baseline;justify-content:space-between}
+.documentHeading a{font-weight:600;min-width:0}
+.documentHeading span,.documentHeading time{font-size:.91rem;font-weight:400;white-space:nowrap}
+.documentHeading time,.writingDocuments p{color:var(--muted)}
+.writingDocuments p{font-size:.98rem;line-height:1.6;white-space:pre-wrap;unicode-bidi:plaintext;margin-top:4px;max-width:74ch}
+.writingDocuments p[dir=auto]{margin-inline-end:auto}
 @media(max-width:670px){
- .fileFilters{grid-template-columns:1fr 1.5fr;gap:7px}
- .fileFilters input{grid-column:1/-1}
+ .fileFilters{gap:7px}
+
  .fileList article{grid-template-columns:64px minmax(0,1fr);gap:8px 16px}
  .fileActions{grid-column:2}
  .fileList .thumb{height:82px}

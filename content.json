@@ -809,10 +809,63 @@
   ],
   "attachments": [
     {
-      "title": "~2009-10",
+      "title": "ראשי פרקים במושג האלקים",
       "path": "writing-files/69d2907311ba45fb61814186.pdf",
       "story": "",
-      "format": "PDF"
+      "format": "PDF",
+      "topics": [
+        "torah"
+      ],
+      "languages": [
+        "he"
+      ],
+      "notes": "אחד מכתביי הראשונים - בסביבות תשס״ט-תש״ע (2009-2010).",
+      "writtenDate": "2010"
+    },
+    {
+      "title": "Conception of God in Rabbinic Literature",
+      "path": "writing-files/ea4c8f90ce22b8d2b38a3f69.pdf",
+      "story": "",
+      "format": "PDF",
+      "topics": [
+        "torah"
+      ],
+      "languages": [
+        "en"
+      ],
+      "notes": "Essay I wrote for a Classical Jewish History class in my last year in college (2015-2016)",
+      "writtenDate": "2016"
+    },
+    {
+      "title": "Does Physics Replace Philosophy",
+      "path": "writing-files/51e2ff9d01051db744704adf.pdf",
+      "story": "",
+      "format": "PDF",
+      "topics": [
+        "science",
+        "reflections"
+      ],
+      "languages": [
+        "en"
+      ],
+      "notes": "Essay first written for a first year writing class in fall 2012 that I later edited as an expository piece for a second-year modern physics class in fall 2013.",
+      "writtenDate": "2012"
+    },
+    {
+      "title": "Does Physics Oust God",
+      "path": "writing-files/602b393ff6cd2a504792f8bc.pdf",
+      "story": "",
+      "format": "PDF",
+      "topics": [
+        "torah",
+        "science",
+        "reflections"
+      ],
+      "languages": [
+        "en"
+      ],
+      "notes": "Essay written for a first year writing course.",
+      "writtenDate": "2012"
     }
   ]
 }

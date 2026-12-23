@@ -325,17 +325,19 @@
     {
       "id": "genetics-2",
       "title": "Decomposition of molecular GWAS enables scalable mechanism discovery across blood cell traits",
-      "authors": "J. Elenbaas, D. Lazarev, G. Chau, C. Churchhouse and B. M. Neale",
+      "authors": "J. Elenbaas, D. Lazarev, J. Goldstein, N. O. Stitziel, B. Berger, J. M. Higgins, C. Churchhouse, and B. M. Neale",
       "type": "draft",
       "working": false,
       "year": null,
       "venue": "",
       "url": "",
       "programs": [
-        "genetics"
+        "genetics",
+        "medicine"
       ],
       "fields": [
-        "Life sciences"
+        "Life sciences",
+        "Medicine"
       ],
       "links": [],
       "month": null,
@@ -862,7 +864,7 @@
       "languages": [
         "en"
       ],
-      "notes": "Essay first written for a first year writing class in fall 2012 that I later edited as an expository piece for a second-year modern physics class in fall 2013.",
+      "notes": "Essay first written for a first-year writing class in fall 2012 that I later edited as an expository piece for a second-year modern physics class in fall 2013.",
       "writtenDate": "2012"
     },
     {
@@ -878,7 +880,7 @@
       "languages": [
         "en"
       ],
-      "notes": "Essay written for a first year writing course.",
+      "notes": "Essay written for a first-year writing course.",
       "writtenDate": "2012"
     },
     {

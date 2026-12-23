@@ -506,9 +506,9 @@
       "section": "education",
       "org": "Massachusetts Institute of Technology",
       "dates": "2021 – 2026",
-      "logo": "marks/mit.svg",
-      "scale": 100,
       "url": "",
+      "scale": 100,
+      "logo": "marks/mit.svg",
       "roles": [
         {
           "title": "Doctor of Philosophy (PhD) in Mathematics",
@@ -518,8 +518,8 @@
       ],
       "linkText": "Thesis · Entropy-Extremizing Representations",
       "linkUrl": "https://dspace.mit.edu/handle/1721.1/174628",
-      "detailsTitle": "",
       "details": "",
+      "detailsTitle": "",
       "hidden": false
     },
     {
@@ -527,9 +527,9 @@
       "section": "education",
       "org": "Stony Brook University",
       "dates": "2018 – 2026",
-      "logo": "marks/stony-shield.svg",
-      "scale": 100,
       "url": "",
+      "scale": 100,
+      "logo": "marks/stony-shield.svg",
       "roles": [
         {
           "title": "Doctor of Medicine (MD)",
@@ -539,15 +539,15 @@
       ],
       "linkText": "",
       "linkUrl": "",
-      "detailsTitle": "",
       "details": "",
+      "detailsTitle": "",
       "hidden": false
     },
     {
       "id": "semicha",
       "section": "education",
       "org": "Badatz Mekor Haim",
-      "dates": "2024",
+      "dates": "2020 – 2024",
       "url": "https://www.badatzqueens.org/",
       "scale": 100,
       "logo": "marks/bmh.png",
@@ -555,7 +555,7 @@
         {
           "title": "Semicha (Yoreh Yoreh)",
           "dates": "",
-          "description": "Learning under HaRav Eliyahu Ben-Chaim, shlit\"a"
+          "description": "Learning under HaRav Eliyahu Ben-Chaim, shlit\"a from 2012."
         }
       ],
       "linkText": "",
@@ -569,9 +569,9 @@
       "section": "education",
       "org": "Yeshiva University",
       "dates": "2012 – 2016",
-      "logo": "marks/yu.svg",
-      "scale": 100,
       "url": "",
+      "scale": 100,
+      "logo": "marks/yu.svg",
       "roles": [
         {
           "title": "Bachelor of Arts (BA) with Honors in Mathematics and Physics",
@@ -581,8 +581,8 @@
       ],
       "linkText": "",
       "linkUrl": "",
-      "detailsTitle": "Activities and societies",
       "details": "Student Council (Sophomore & Junior Class President, Senior Justice of Student Court), CollegeEDge, Project START, YU Literacy Club, NCSY, Music Vs., Student Ambassador, Honors Adviser, Sephardi Club, Israel Club",
+      "detailsTitle": "Activities and societies",
       "hidden": false
     },
     {

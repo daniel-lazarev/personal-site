@@ -422,7 +422,7 @@
       "label": "Statistical genetics",
       "question": "Why do diseases share genetic risk?",
       "text": "Complex traits and diseases arise through multiple, often overlapping biological mechanisms. My research uses large-scale genetic association studies to infer the latent structure underlying these associations, distinguish contributions to disease, and learn representations that can be used to study new traits. The aim is to move from associations between genetic variants and measured phenotypes toward a more mechanistic understanding of human biology.",
-      "paper": "lgs-stat",
+      "paper": "guide",
       "publication": "",
       "program": "genetics",
       "experience": [
@@ -443,8 +443,9 @@
           "role": "Graduate Research Assistant · Analytic and Translational Genetics Unit (ATGU)"
         }
       ],
-      "secondPaper": "guide",
-      "secondTitle": ""
+      "secondPaper": "genetics-2",
+      "secondTitle": "",
+      "note": ""
     },
     {
       "id": "biology",
@@ -480,7 +481,7 @@
       "label": "Precision medicine",
       "question": "Who is most likely to benefit from a treatment?",
       "text": "An individual’s disease risk may reflect several biological processes, while a treatment may act on only one of them. I develop computational methods for learning genetic and biological profiles tailored to specific clinical questions. The goal is to identify patients most likely to benefit from an intervention, improve the design of clinical trials, and ultimately use a more mechanistic understanding of disease to guide care.",
-      "paper": "",
+      "paper": "lgs-stat",
       "publication": "",
       "program": "medicine",
       "experience": [

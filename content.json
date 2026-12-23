@@ -310,12 +310,14 @@
       "venue": "",
       "url": "",
       "programs": [
+        "representations",
         "genetics",
-        "representations"
+        "medicine"
       ],
       "fields": [
         "Mathematics",
-        "Life sciences"
+        "Life sciences",
+        "Medicine"
       ],
       "links": [],
       "summary": "A genetic representation learned from existing studies can be used to study new traits, but its usefulness depends on how much of the relevant signal it contains and how efficiently that signal can be learned. We develop theoretical and statistical tools to quantify these properties, establish conditions under which entropy-minimizing representations are advantageous, and introduce methods for directing representations toward specific targets.",

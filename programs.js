@@ -1,3 +1,48 @@
+// Use native links so context menus, keyboard navigation and modifier keys work.
+function opensNewTab(link){
+ const href=link.getAttribute('href')?.trim()||''
+ if(!href||href.startsWith('#')||!['http:','https:','blob:'].includes(link.protocol))return false
+ if(link.hasAttribute('download')||link.protocol==='blob:')return true
+ let dest
+ try{dest=new URL(href,location.href)}catch{return false}
+ if(/\.(pdf|docx?|jpe?g|png|webp|gif|heic|heif|avif|tiff?|zip)$/i.test(dest.pathname))return true
+ const ownSite=dest.hostname.replace(/^www\./,'')==='daniellazarev.com'||
+  (dest.hostname==='daniel-lazarev.github.io'&&/^\/personal-site(?:\/|$)/.test(dest.pathname))
+ return !ownSite&&dest.origin!==location.origin
+}
+function watchReaderLinks(){
+ function prepare(link){
+  if(!opensNewTab(link)){
+   if(link.hasAttribute('data-auto-tab')){
+    link.removeAttribute('target')
+    link.removeAttribute('data-auto-tab')
+    if(link.getAttribute('aria-description')==='Opens in a new tab')link.removeAttribute('aria-description')
+   }
+   return
+  }
+  if(!link.hasAttribute('target'))link.setAttribute('data-auto-tab','')
+  link.target='_blank'
+  link.relList.add('noopener')
+  if(!link.hasAttribute('download')&&!link.hasAttribute('aria-description')&&!link.classList.contains('paperPdf')){
+   link.setAttribute('aria-description','Opens in a new tab')
+  }
+ }
+ function scan(node){
+  if(node.nodeType!==1)return
+  if(node.matches('a[href]'))prepare(node)
+  node.querySelectorAll('a[href]').forEach(prepare)
+ }
+ scan(document.documentElement)
+ new MutationObserver(changes=>{
+  for(const change of changes){
+   if(change.type==='attributes'){
+    if(change.target.matches('a[href]'))prepare(change.target)
+   }else change.addedNodes.forEach(scan)
+  }
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
+}
+if(typeof MutationObserver==='function')watchReaderLinks()
+
 const filterState={text:'',program:'',field:'',kind:'papers',order:'recent'}
 function sortRecords(items,order){
  return [...items].sort((a,b)=>{
@@ -5,6 +50,23 @@ function sortRecords(items,order){
   if(Boolean(a.year)!==Boolean(b.year))return a.year?-1:1
   return ((order==='old'?1:-1)*((a.year-b.year)*13+(a.month||0)-(b.month||0)))||a.title.localeCompare(b.title)
  })
+}
+// Private routes are built on demand and never stored in the public paper record.
+function paperPdfUrl(p){
+ if(privatePreview){
+  const saved=desk.media.paperPDFs?.[p.id]
+  return saved?privatePdfUrl(saved):''
+ }
+ return /^paper-files\/[a-zA-Z0-9_-]+\.pdf$/.test(p.pdf||'')?p.pdf:''
+}
+function paperPdfLink(p){
+ const url=paperPdfUrl(p)
+ return url?`<a class="paperPdf" href="${esc(url)}" target="_blank" rel="noopener" aria-label="PDF for ${esc(p.title)} (opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>`:''
+}
+function paperTitleLink(p,title){
+ const pdf=paperPdfUrl(p)
+ if(!p.url&&pdf)return `<a href="${esc(pdf)}" target="_blank" rel="noopener" aria-description="PDF opens in a new tab">${esc(title)}</a>`
+ return linkTo(p.url,title)
 }
 function linkTo(url,label){
  return /^https?:\/\//i.test(url)?`<a href="${esc(url)}">${esc(label)}</a>`:esc(label)
@@ -25,9 +87,24 @@ function manuscriptLinkLabel(p){
  if(/ssrn\./i.test(p.url))return 'SSRN preprint'
  return 'View manuscript'
 }
+function matchedManuscript(p){
+ if(!privatePreview||!p.id)return null
+ const source=desk.abstractSources?.[p.id]
+ const same=(a,b)=>String(a||'').trim().replace(/\s+/g,' ').toLowerCase()===String(b||'').trim().replace(/\s+/g,' ').toLowerCase()
+ return source&&same(p.title,source.title)&&same(p.authors,source.authors)&&p.type===source.type?source:null
+}
+function paperAbstractText(p){
+ // An author-cleared field overrides the bundled version too.
+ return Object.hasOwn(p,'abstract')?String(p.abstract||'').trim():matchedManuscript(p)?.text||''
+}
+function paperAbstract(p){
+ const text=paperAbstractText(p)
+ if(!text)return ''
+ return `<details class="paperAbstract"><summary>Abstract</summary><div dir="auto">${esc(text)}</div></details>`
+}
 function paper(p,listed=false){
  const labels={accepted:'Accepted',article:'Article',preprint:'Preprint',thesis:'Thesis',draft:'In preparation'}
- const links=(p.links||[]).map(([label,url])=>linkTo(url,label)).join('')
+ const links=paperPdfLink(p)+(p.links||[]).map(([label,url])=>linkTo(url,label)).join('')
  const source=p.venue||(!p.url?'':'Full text')
  const ref=p.type==='accepted'
   ?`<span class="venue">${esc(acceptedVenue(p))}</span>${p.url?linkTo(p.url,manuscriptLinkLabel(p)):''}`
@@ -40,11 +117,12 @@ function paper(p,listed=false){
  return `<article data-work-id="${esc(p.id)}" data-paper="${esc(p.title)}" class="paper${listed?' listed':''}${img?' illustrated':''}">
  ${listed?`<div class="pubyear">${p.year||'Draft'}</div>`:''}
  <div class="pubtext">${label?`<small>${label}</small>`:''}
- <h4>${linkTo(p.url,p.title)}</h4>
+ <h4>${paperTitleLink(p,p.title)}</h4>
  ${p.authors?`<p class="authors">${esc(p.authors)}</p>`:''}
  ${p.summary?`<p class="synopsis">${esc(p.summary)}</p>`:''}
+ ${paperAbstract(p)}
  ${source||p.year||links?`<div class="tools">${ref}${links}</div>`:''}
- ${privatePreview&&p.type==='draft'?draftControl(p):''}</div>${plot}</article>`
+ ${privatePreview?(p.type==='draft'?draftControl(p):`<a class="editTopic" href="#edit/papers/${esc(p.id)}">Edit paper</a>`):''}</div>${plot}</article>`
 }
 function showPlot(p){
  const dlg=document.createElement('dialog')
@@ -56,7 +134,7 @@ function showPlot(p){
  <h2 id="plotTitle">${esc(p.title)}</h2>
  <img src="${plotPath(p)}" width="400" height="260" alt="">
  <p id="plotCaption">${esc(p.caption||p.summary)}</p>
- ${p.url?`<div class="tools">${linkTo(p.url,manuscriptLinkLabel(p))}</div>`:''}`
+ ${p.url||paperPdfUrl(p)?`<div class="tools">${p.url?linkTo(p.url,manuscriptLinkLabel(p)):''}${paperPdfLink(p)}</div>`:''}`
  document.body.append(dlg)
  const close=()=>dlg.close()
  dlg.querySelector('button').onclick=close
@@ -106,7 +184,7 @@ function updateList(){
  const matched=siteData.papers.filter(p=>{
   if(program&&!p.programs.includes(program))return false
   if(field&&!p.fields.includes(field))return false
-  const haystack=[p.title,p.authors,p.summary,p.year,p.venue,p.url,paperKinds[p.type],...p.fields,...(p.links||[]).flat()].join(' ').toLowerCase()
+  const haystack=[p.title,p.authors,p.summary,paperAbstractText(p),p.year,p.venue,p.url,paperKinds[p.type],...p.fields,...(p.links||[]).flat()].join(' ').toLowerCase()
   return terms.every(t=>haystack.includes(t))
  })
  const filtered=matched.filter(p=>kind==='papers'?['accepted','article','preprint'].includes(p.type):(!kind||kind===p.type))
@@ -159,4 +237,146 @@ function paintResearch(selected){
  ${listing?'<section class="wrap" id="catalog" aria-label="Papers"></section>':`<div class="wrap workspace"><div class="rail"><small>Programs</small>${rail}</div><div>${(active?[active]:programs).map(program).join('')}</div></div>`}`
  applyLayout()
  if(listing)buildList()
+}
+
+// Shared Writing index. Queries stay in this tab and never go into the URL.
+const writingView={text:'',order:'sections'}
+const writingOrders=[['recent','Newest first'],['old','Oldest first'],['title','Title A–Z']]
+function writingText(value){
+ return (value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[‐‑‒–—־-]+/gu,' ').replace(/\s+/g,' ').trim()
+}
+function writingWords(value){
+ return writingText(value).split(' ').filter(Boolean)
+}
+function writingMatch(text,terms){
+ return terms.every(word=>text.includes(word))
+}
+function writingCompare(order,language){
+ const collator=new Intl.Collator(language==='he'?'he':'en',{numeric:true,sensitivity:'base',ignorePunctuation:true})
+ return (a,b)=>{
+  if(order!=='title'){
+   // Sort at the precision supplied. Missing dates always go last.
+   const left=a.writtenDate||'',right=b.writtenDate||''
+   if(Boolean(left)!==Boolean(right))return left?-1:1
+   if(left!==right)return (left<right?-1:1)*(order==='old'?1:-1)
+  }
+  return collator.compare(a.title,b.title)
+ }
+}
+function writingDocuments(files,post,lang,withParents=false,stories=approvedEssays,mixed=false){
+ if(!files.length)return ''
+ const list=`<ul class="writingDocuments">${files.map(f=>{
+  const word=f.format==='DOC'||f.format==='DOCX'
+  const name=f.title.replace(/\.docx?$/i,'').replace(/[\\/:*?"<>|]/g,'-')+'.'+f.format.toLowerCase()
+  const download=word?` download="${esc(name)}"`:''
+  const parent=withParents&&stories.find(e=>e.id===f.story)
+  const side=parent&&(parent[lang]?lang:parent.en?'en':'he')
+  const labels=[...fileLanguages(f).map(l=>esc(langName[l])),...writingTopicIds(f).map(t=>`<a href="#writing/${t}">${esc(writingTopics[t])}</a>`)]
+  if(parent)labels.push(`From <a href="#writing/${esc(parent.id)}/${side}"><bdi>${esc(parent[side].title)}</bdi></a>`)
+  return `<li><div class="documentHeading" dir="auto">
+   <a target="_blank" rel="noopener" data-document="${esc(f.title)}" data-format="${esc(f.format)}" href="${esc(f.path)}"${download}>${esc(f.title)} <span dir="ltr">· ${word?'Download ':''}${esc(f.format)}</span></a>
+   ${f.writtenDate?`<time datetime="${esc(f.writtenDate)}" lang="${lang}" dir="auto">${getDate(f.writtenDate,lang)}</time>`:''}
+  </div>${labels.length?`<small class="fileDetailState">${labels.join(' · ')}</small>`:''}${f.notes?`<p dir="auto">${esc(f.notes)}</p>`:''}</li>`
+ }).join('')}</ul>`
+ return mixed?list:`<section class="fileLibrary"><h2>${post?'Attachments':'Documents'}</h2>${list}</section>`
+}
+function writingCard(row,local){
+ const {story:e,language:l}=row,side=e[l]
+ return `<article lang="${l}" dir="${l==='he'?'rtl':'ltr'}">${essayTopics(e)}
+ <h2><a href="#writing/${esc(e.id)}/${l}">${esc(side.title)}</a></h2>
+ <p>${esc(side.body.slice(0,180))}${side.body.length>180?'…':''}</p>
+ <div class="tools"><small>${getDate(e.date,l)}</small>${['en','he'].filter(k=>e[k]).map(k=>`<a lang="en" href="#writing/${esc(e.id)}/${k}">${langName[k]}</a>`).join('')}${local.includes(e)?'<small lang="en">Private draft</small>':''}</div></article>`
+}
+function writingIndex(stories,files,topic,language){
+ const ids=new Map(stories.map(e=>[e.id,e]))
+ const labels=(item,fallback)=>writingTopicIds(item,fallback).map(t=>writingTopics[t]).join(' ')
+ const articles=[]
+ for(const e of stories){
+  if(topic&&!writingTopicIds(e,'torah').includes(topic))continue
+  const translations=[]
+  for(const l of ['en','he']){
+   if(!e[l]||(language&&l!==language))continue
+   const {title,body}=e[l]
+   const index=writingText([title,body,labels(e,'torah'),langName[l],e.date,getDate(e.date,l)].join(' '))
+   translations.push({index,story:e,language:l,title,writtenDate:e.date})
+  }
+  if(translations.length)articles.push(translations)
+ }
+ const documents=[]
+ for(const f of files){
+  if(!matchesWritingFile(f,topic,language))continue
+  const parent=ids.get(f.story)
+  if(f.story&&!parent)continue
+  const parentNames=['en','he'].filter(l=>!language||language===l).map(l=>parent?.[l]?.title)
+  const index=writingText([f.title,f.notes,f.format,labels(f),...fileLanguages(f).map(l=>langName[l]),
+    f.writtenDate,getDate(f.writtenDate,language),...parentNames].join(' '))
+  documents.push({index,file:f,title:f.title,writtenDate:f.writtenDate})
+ }
+ return {articles,documents}
+}
+function writingResults(index,stories,language,local){
+ const {articles,documents}=index
+ const {text,order}=writingView
+ const terms=writingWords(text)
+ const posts=articles.map(versions=>versions.find(v=>writingMatch(v.index,terms))).filter(Boolean)
+ const docs=documents.filter(d=>writingMatch(d.index,terms))
+ const count=posts.length+docs.length
+ const card=row=>writingCard(row,local)
+ const lang=language||'en'
+ let html
+ if(!count)html='<p class="empty">No writing matches these filters.</p>'
+ else if(order==='sections'){
+  const standalone=docs.filter(d=>!d.file.story).map(d=>d.file)
+  const attached=docs.filter(d=>d.file.story).map(d=>d.file)
+  html=`<div class="shelf">${posts.sort(writingCompare('recent',lang)).map(card).join('')}</div>`+
+    writingDocuments(standalone,false,lang)+writingDocuments(attached,true,lang,true,stories)
+ }else{
+  const merged=[...posts,...docs].sort(writingCompare(order,lang))
+  html='<div class="shelf writingMixed">'+merged.map(row=>row.file
+    ?writingDocuments([row.file],false,lang,true,stories,true):card(row)).join('')+'</div>'
+ }
+ return {html,count}
+}
+function showWritingIndex(hero,stories,files,topic,language,url,local=[]){
+ const index=writingIndex(stories,files,topic,language)
+ const filtered=()=>Boolean(topic||language||writingWords(writingView.text).length||writingView.order!=='sections')
+ function results(){
+  // With no filters, attachments live on their essays. Include them in searches and sorted views.
+  const visible=filtered()?index:{...index,documents:index.documents.filter(d=>!d.file.story)}
+  return writingResults(visible,stories,language,local)
+ }
+ const label=n=>n+(n===1?' result':' results')
+ const first=results()
+ if(!stories.length&&!files.length&&!filtered())first.html=privatePreview?
+  '<p class="empty">Start with New post or upload a document in Manage files.</p>':
+  '<p class="empty">No writing has been published yet.</p>'
+ writer.innerHTML=hero+`<div class="wrap library">
+ ${privatePreview?'<div class="toolbar writingAdmin"><small>Private workspace · Includes drafts and saved files</small><div class="tools"><a href="#writing/files">Manage files</a><button data-edit>New post</button></div></div>':''}
+ <div class="filters writingFilters" role="search" aria-label="Writing">
+ <label class="find">Search<input id="postQuery" type="search" autocomplete="off" dir="auto" placeholder="Titles, essay text, topics or notes" value="${esc(writingView.text)}"></label>
+ <label>Language<select id="postLang">${options([['','All languages'],...Object.entries(langName)],language)}</select></label>
+ <label>Order<select id="postOrder">${options([['sections','By section'],...writingOrders],writingView.order)}</select></label>
+ </div>
+ <div class="toolbar counts"><output aria-live="polite" id="writingCount">${label(first.count)}</output>
+ <button type="button" class="textbutton" id="clearWriting" ${filtered()?'':'hidden'}>Reset filters</button></div>
+ <div id="writingResults">${first.html}</div></div>`
+ const q=s=>writer.querySelector(s)
+ const reset=q('#clearWriting')
+ const refresh=()=>{
+  const {html,count}=results()
+  q('#writingResults').innerHTML=html
+  q('#writingCount').textContent=label(count)
+  reset.hidden=!filtered()
+ }
+ q('#postQuery').oninput=e=>{writingView.text=e.target.value;refresh()}
+ q('#postOrder').onchange=e=>{writingView.order=e.target.value;refresh()}
+ q('#postLang').onchange=e=>{location.hash=url(topic,e.target.value)}
+ reset.onclick=()=>{
+  Object.assign(writingView,{text:'',order:'sections'})
+  if(topic||language){location.hash='#writing';return}
+  q('#postQuery').value=''
+  q('#postOrder').value='sections'
+  refresh()
+  q('#postQuery').focus({preventScroll:true})
+ }
 }

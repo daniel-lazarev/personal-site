@@ -73,3 +73,10 @@ nav a{font-size:clamp(.83rem,3.8vw,.98rem)}
 
 .program h3.programTopic{font-size:1.05rem;text-transform:none;letter-spacing:0;margin:1.35rem 0 .3rem}
 .programTopic+.lead{margin-top:.25rem}
+
+a.paperPdf{display:inline-flex;align-items:baseline;gap:.22em;white-space:nowrap;font-weight:600}
+.paperPdf span{font:inherit;font-size:.89em}
+
+.paper .paperAbstract{margin:9px 0 4px;padding:0;border:0}
+.paper .paperAbstract summary{font:600 .95rem/1.55 var(--sans);color:var(--teal)}
+.paperAbstract>div{font:400 1rem/1.68 var(--sans);max-width:75ch;margin:.55rem 0 .9rem;color:var(--ink);padding-inline-start:1rem;border-inline-start:2px solid #a6c6c0;white-space:pre-wrap;overflow-wrap:anywhere}

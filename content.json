@@ -52,7 +52,8 @@
       "month": 8,
       "summary": "I study which choices of generalized mean give rise to admissible statistical entropy functionals, addressing a question posed by Rényi in 1961. The resulting characterization establishes a hierarchy of entropy families, identifies the assumptions that select Rényi and Shannon entropy, and connects the same structural conditions to data-processing inequalities for statistical divergences.",
       "caption": "For a continuous, strictly monotone mean generator g, the outer class requires g(1/t) to be strictly convex if g increases or strictly concave if g decreases. Product additivity selects the Rényi family. Specifying the arithmetic mean as well leaves Shannon entropy up to units.",
-      "illustration": "structural"
+      "illustration": "structural",
+      "abstract": "Entropy functionals and their associated divergences underlie many statistical methods, including maximum entropy inference, minimum divergence estimation, and goodness-of-fit testing, yet choosing among Shannon, Rényi, Tsallis, and more general entropies is often a matter of convention rather than structural principle. We introduce a measure theoretic framework in which admissibility requires the entropy of an input measure to be bounded above by that of its reference measure whenever the former is absolutely continuous with respect to the latter. Under generalized mean-value composition, we characterize all such entropy functionals and obtain a four-level hierarchy determined successively by the mean generator, entropy scale, and additivity assumptions. A continuous strictly monotone generator g is admissible exactly when t ↦ g(1/t) is strictly convex for increasing g, or strictly concave for decreasing g. This resolves a question posed by Rényi (Proc. 4th Berkeley Sympos. Math. Statist. Prob., 1961) concerning which generalized means may replace the arithmetic mean in his entropy axiomatization. The same criterion is equivalent to strict convexity of an associated Csiszár f-divergence generator and therefore yields data processing under Markov kernels with an exact equality condition. Within this hierarchy, product additivity singles out the Rényi family, while internal additivity, or product additivity together with arithmetic mean-value composition, singles out Shannon entropy. The characterization is constructive and yields new admissible entropy and divergence families, including integral-transform examples."
     },
     {
       "id": "stokes",
@@ -72,7 +73,8 @@
       "month": 9,
       "summary": "Stokes’ theorem expresses an integral over a manifold in terms of its boundary. I investigate what distinguishes the boundary from other hypersurfaces satisfying the same integral relation. By introducing an entropy associated with the differential form and the candidate representation, I show that the boundary maximizes this entropy, giving an information-theoretic characterization of the duality.",
       "caption": "On the unit disk, take ω = (5/4 − r²)(x dy − y dx). The integral around either circle, oriented counterclockwise, is π/2. The inner circle reproduces that number, but the outer circle bounds the entire disk and maximizes the entropy.",
-      "illustration": "stokes"
+      "illustration": "stokes",
+      "abstract": "Given a manifold M ⊂ ℝⁿ, we consider all codimension-1 submanifolds of M that satisfy the generalized Stokes’ theorem and show that ∂M uniquely maximizes the associated entropy functional. This provides an information theoretic characterization of the duality expressed by Stokes’ theorem, whereby a manifold’s boundary is its ‘least informative’ subset satisfying the Stokes relation."
     },
     {
       "id": "symmetry",
@@ -113,7 +115,8 @@
       "month": 5,
       "summary": "My thesis develops the idea that optimal representations can arise by extremizing entropy under the structural constraints of a problem. I study this principle in mathematical settings, including geometric and stochastic representations, and develop computational methods for uncovering latent genetic structure, assessing model weights, and inferring evolutionary constraints from genomic data.",
       "caption": "The two panels show different choices of representation. On the left, a boundary represents an integral over a region. On the right, a small set of latent features connects genetic variants to traits. Each problem specifies what a representation must preserve.",
-      "illustration": "thesis"
+      "illustration": "thesis",
+      "abstract": "Exploring alternative representations of mathematical and physical objects is central to progress in mathematics and science. From changes of variables to integral transformations, the discovery of effective representations often reveals hidden structure and enables the solution of otherwise difficult, or even intractable problems. In the era of large-scale and high-dimensional data, this challenge has taken on renewed importance. Modern machine learning methods seek representations that extract meaningful structure from increasingly complex datasets, yet the discovery of such representations typically remains heuristic and problem-specific. Both in mathematics and in data science, a general theory explaining why certain representations are optimal, and how to construct them systematically, remains largely absent.\n\nThis thesis presents a unifying framework based on entropy-extremizing representations, in which optimal representations arise as solutions to variational principles defined by entropy under structural constraints. Within this framework, entropy serves as a measure of information content relative to a specified mathematical structure, and extremizing it identifies canonical representations satisfying the desired constraints.\n\nHere, I develop both the theoretical foundations and practical applications of this idea. First, I introduce a theory of universal entropy in structure spaces, showing that entropies associated with different mathematical contexts arise as instances of a common universal construction. Building on this perspective, I develop entropy-extremizing formulations of several mathematical problems, including representations of uniformly distributed subspaces and duality relations based on the generalized Stokes theorem.\n\nThe framework is then applied to computational biology and machine learning. I develop GUIDE (Generic Unmixing by Independent Decomposition), a statistical method based on entropy minimization that uncovers latent, biologically meaningful structure in complex genetic architectures. I further introduce w-values, a statistically grounded measure derived from hyperspherical geometry for evaluating neural network weights with applications to model compression and pruning. Finally, I present DiffEvol, a diffusion-based model of evolutionary dynamics that recasts evolution as a mutation-driven diffusion within a constrained subspace of genotype space.\n\nTogether, these results demonstrate how entropy-extremizing principles can provide both a mathematical foundation and a practical methodology for discovering informative representations across mathematics, machine learning, and biology."
     },
     {
       "id": "guide",
@@ -169,7 +172,10 @@
       "month": 4,
       "summary": "Genetic variants are frequently associated with multiple traits, reflecting the complexity and interconnectedness of human biology. We review statistical and experimental approaches for disentangling these associations and discuss how they can be used to identify candidate mechanisms underlying disease. A central question is how to move from shared genetic associations to biologically meaningful and independently testable explanations.",
       "caption": "Three groups of variants point to different processes linked to coronary artery disease. A statistical grouping suggests a mechanism. Testing it calls for independent evidence, such as tissue-specific gene expression or experimental perturbation.",
-      "illustration": "pleiotropy"
+      "illustration": "pleiotropy",
+      "working": false,
+      "abstract": "Pleiotropy is the phenomenon by which a genetic variant affects multiple independent traits. Human genetics studies have identified pervasive pleiotropy throughout the genome and multitrait genome-wide association studies are growing in scale, such that dissecting pleiotropy is an increasingly important step in linking disease-associated variants to specific mechanisms. Dissecting pleiotropy entails using one of several statistical approaches to define clusters of genetic associations reflecting biological processes that are distinct and shared across traits, which must then be validated with orthogonal datasets. In this Review, we outline the various approaches to pleiotropy dissection, describing exemplary applications throughout, and discuss the remaining challenges and limitations to elucidating the shared mechanisms of disease.",
+      "pdf": "paper-files/pleiotropy.pdf"
     },
     {
       "id": "diffusion",
@@ -194,7 +200,8 @@
       "month": 12,
       "summary": "We formulate evolution as diffusion through genotype space under biological, physical and environmental constraints that change over time. We develop DiffEvol to infer these constraints by inverting the diffusion dynamics directly from genomic sequence data. Applied to viral evolution, the method reveals changes in the inferred landscape of viable genotypes, including a pronounced transition coinciding with the widespread introduction of SARS-CoV-2 vaccination.",
       "caption": "Each column is a time point and each row a genotype. Darker cells indicate higher frequencies above and stronger relative weights below. Working backward from the frequencies, we infer which genotypes are favored after accounting for mutation. This is a synthetic example of the inverse problem in DiffEvol.",
-      "illustration": "diffusion"
+      "illustration": "diffusion",
+      "abstract": "A foundational question in computational biology is how to infer the forces shaping evolution from observed genomic data. Here, we view evolution as a diffusion process constrained by many biological, physical, and environmental factors that affect the viability of organisms over time. We introduce DiffEvol, a framework that models evolution as constrained diffusion over a discrete genotype space. Using only real-world genomic sequence data, DiffEvol estimates complex evolutionary constraints by inverting the diffusion dynamics to recover a constrained subspace representing the viable genotype manifold, as well as its evolution over time. Applied to SARS-CoV-2 viral sequence data from 2020–2023, DiffEvol reconstructs time-varying constraints that recapitulate known viral fitness trends, including a pronounced constraint transition that coincides with the widespread adoption of the SARS-CoV-2 vaccine. These results illustrate how the inferred constraint subspace can reveal changes in evolutionary dynamics from sequence data alone. By linking observed mutations to an evolving fitness landscape, DiffEvol provides a framework for studying evolutionary trajectories with potential applications such as forecasting of emergent pathogenic strains, reconstructing ancestral variants, and investigating the forces shaping pathogen evolution. More generally, this formulation provides a method for linking observed sequence mutations to an evolving fitness landscape. Constrained subspace diffusion offers a mathematical language for evolutionary dynamics in any system where random variation interacts with slowly-changing structural or global constraints and can be applied to more complex evolutionary phenomena such as vaccine resistance, viral escape, and protein evolution."
     },
     {
       "id": "fluids",
@@ -215,7 +222,10 @@
       "month": 12,
       "summary": "The equations governing fluid flow can admit multiple mathematical solutions, raising the question of which describe physical systems. We investigate entropy production as a criterion for distinguishing physically admissible solutions. Under assumptions on the particle dynamics and the physical measure in the Lagrangian description of the fluid, we establish a maximum entropy production principle.",
       "caption": "The colored dots follow individual particles along their paths. A stationary probe samples the flow at just one location. The entropy comparison in the paper uses the particle description.",
-      "illustration": "fluids"
+      "illustration": "fluids",
+      "working": false,
+      "abstract": "In a particle physics dynamics, we assume a uniform distribution as the physical measure and a measure-theoretic definition of entropy on the velocity configuration space. This distribution is labeled as the physical solution in the remainder of the article. The dynamics are governed by an assumption of a Lagrangian formulation, with the velocity time derivatives as the momenta conjugate to the velocity configurations. From these definitions and assumptions, we show mathematically that a maximum entropy production principle selects the physical measure from among alternate solutions of the Navier–Stokes and Euler equations, but its transformation to an Eulerian frame is not established here, a topic that will be considered separately.",
+      "pdf": "paper-files/fluids.pdf"
     },
     {
       "id": "rings",
@@ -235,7 +245,10 @@
       "month": 6,
       "summary": "We extend the electrostatic analysis of ring samples to liquid environments, where surrounding ions partially screen the electric field. We derive the interaction between a microscope tip and a ring with different dipole configurations, providing a theoretical basis for inferring ring size, charge and electrostatic screening from force measurements.",
       "caption": "Ions of opposite charge gather near a charged ring and weaken its electric field. The Debye length describes the scale of this screening. The positions of the ions are illustrative.",
-      "illustration": "rings"
+      "illustration": "rings",
+      "working": false,
+      "abstract": "We study the interaction force between a ring with a dipole density and the tip of an Atomic Force Microscope. Given the vector nature of a dipole we study the force for all possible dipole orientations. These results are applied to the practical problem of a charged ring electrically partially shielded by ions in an electrolyte. We provide theoretical tools to analyze experiments and extract parameters such as the charge and size of the ring, the screening, and the Debye length.",
+      "pdf": "paper-files/rings.pdf"
     },
     {
       "id": "microscopy",
@@ -255,7 +268,10 @@
       "month": 10,
       "summary": "We study how the physical properties of a microscopic object can be inferred from the forces it exerts on a scanning probe. By deriving the electrostatic force between a charged ring and an atomic force microscope tip, we identify features of the force curve that allow the ring’s size and charge to be estimated.",
       "caption": "On the falling side of this schematic force curve, the separation between the two marked readings provides a measure of ring size. The height of the peak also depends on the ring’s charge.",
-      "illustration": "microscopy"
+      "illustration": "microscopy",
+      "working": false,
+      "abstract": "We present and solve the problem of measuring charge and size of a ring from electrostatic forces in Atomic Force Microscopy (AFM). We focus our attention on the charge-induced-charge force. From the electric field, the AFM-ring force-separation curve is computed and, based on the shape of the force-separation curve, an algorithm is proposed based on measuring the maximum experimental force to invert the problem. Thus the novelty of this paper lays in the calculation of the ring-AFM-tip force-separation curve and in the identification of features of the curve useful to experimentally measure the charge and size of the ring.",
+      "pdf": "paper-files/microscopy.pdf"
     },
     {
       "id": "entropy-0",

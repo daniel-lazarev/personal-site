@@ -22,11 +22,11 @@ function projectBlock(item){
   if(!p||seen.has(p.id))return ''
   seen.add(p.id)
   const img=plotPath(p),title=short||p.title
-  const link=p.url?linkTo(p.url,title):`<a href="#research/${esc(p.programs.includes(item.program)?item.program:p.programs[0])}/${esc(p.id)}">${esc(title)}</a>`
+  const link=p.url||paperPdfUrl(p)?paperTitleLink(p,title):`<a href="#research/${esc(p.programs.includes(item.program)?item.program:p.programs[0])}/${esc(p.id)}">${esc(title)}</a>`
   const source=p.type==='accepted'?'Accepted at '+acceptedVenue(p):[p.type==='draft'?'In preparation':p.venue,p.year].filter(Boolean).join(' · ')
   return `<div class="projectRow" data-paper="${esc(p.title)}">
    ${img?`<button type="button" class="miniFigure" data-plot="${esc(p.id)}" aria-label="Enlarge illustration for ${esc(title)}" aria-haspopup="dialog"><img src="${img}" width="114" height="74" alt=""></button>`:''}
-   <div>${link}${source?`<small>${esc(source)}</small>`:''}</div></div>`
+   <div>${link}${source||paperPdfUrl(p)?`<small>${esc(source)}${source&&paperPdfUrl(p)?' · ':''}${paperPdfLink(p)}</small>`:''}</div></div>`
  }).join('')
  return rows?`<section class="projectBlock"><h3>Selected research</h3>${rows}</section>`:''
 }

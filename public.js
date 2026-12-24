@@ -49,6 +49,11 @@ function route(){
 }
 initialize().then(()=>{
  window.addEventListener('hashchange',route)
+ // A fresh tab with a contact anchor still needs a page behind the footer.
+ if(['#contact','#top','#main'].includes(location.hash)){
+  paintHome()
+  home.hidden=false
+ }
  route()
 }).catch(err=>{
  console.error(err)

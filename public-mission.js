@@ -9,10 +9,10 @@ let focusTopic=0
 const homeColors=['#24577b','#116978','#087568','#146750','#98451f']
 const panorama='<img class="panorama" src="mission/landscape.webp" width="2172" height="724" fetchpriority="high" alt="A mathematical surface unfolds into a network, a strand of DNA and the roots of a tree.">'
 function personalLead(){
- const words=esc(siteData.mission)
+ const words=siteText(siteData.mission,plain=>esc(plain)
   .replace(/novel mathematics/i,'<em class="mathPhrase">$&</em>')
   .replace(/computational tools/i,'<em class="toolsPhrase">$&</em>')
-  .replace(/maximize clinical impact/i,'<em class="impactPhrase">$&</em>')
+  .replace(/maximize clinical impact/i,'<em class="impactPhrase">$&</em>'))
  return `<section class="purpose wrap"><h1>${words}</h1></section>`
 }
 function projectBlock(item){
@@ -22,11 +22,11 @@ function projectBlock(item){
   if(!p||seen.has(p.id))return ''
   seen.add(p.id)
   const img=plotPath(p),title=short||p.title
-  const link=p.url||paperPdfUrl(p)?paperTitleLink(p,title):`<a href="#research/${esc(p.programs.includes(item.program)?item.program:p.programs[0])}/${esc(p.id)}">${esc(title)}</a>`
+  const link=p.url||paperPdfUrl(p)?paperTitleLink(p,title):`<a href="#research/${esc(p.programs.includes(item.program)?item.program:p.programs[0])}/${esc(p.id)}">${siteText(title)}</a>`
   const source=p.type==='accepted'?'Accepted at '+acceptedVenue(p):[p.type==='draft'?'In preparation':p.venue,p.year].filter(Boolean).join(' · ')
   return `<div class="projectRow" data-paper="${esc(p.title)}">
    ${img?`<button type="button" class="miniFigure" data-plot="${esc(p.id)}" aria-label="Enlarge illustration for ${esc(title)}" aria-haspopup="dialog"><img src="${img}" width="114" height="74" alt=""></button>`:''}
-   <div>${link}${source||paperPdfUrl(p)?`<small>${esc(source)}${source&&paperPdfUrl(p)?' · ':''}${paperPdfLink(p)}</small>`:''}</div></div>`
+   <div>${link}${source||paperPdfUrl(p)?`<small>${siteText(source)}${source&&paperPdfUrl(p)?' · ':''}${paperPdfLink(p)}</small>`:''}</div></div>`
  }).join('')
  return rows?`<section class="projectBlock"><h3>Selected research</h3>${rows}</section>`:''
 }
@@ -38,23 +38,23 @@ function experienceBlock(item){
   const institution=shortOrganization(e.key,record)
   return `<a class="experienceRow" href="#about/${target}">
   ${profileLogo(record,e.key)}
-  <span>${esc(institution)}<small>${esc(e.role)}</small></span></a>`
+  <span>${siteText(institution)}<small>${siteText(e.role)}</small></span></a>`
  }).join('')
  if(!rows&&!item.note)return ''
  return `<aside class="experienceBlock"><h3>Relevant experience</h3>${rows}
- ${item.note?`<p>${esc(item.note)}</p>`:''}</aside>`
+ ${item.note?`<p>${siteText(item.note)}</p>`:''}</aside>`
 }
 function topicInfo(i){
  const item=siteData.highlights[i]
  const stage=chapters.find(c=>c.items.includes(i))
  const alt=stage.items.length>1
- const title=alt?stage.items.map(n=>`<button class="subtopic" type="button" data-point="${n}" aria-pressed="${n===i}" aria-controls="selection">${esc(siteData.highlights[n].label)}</button>`).join(''):`<span>${esc(item.label)}</span>`
+ const title=alt?stage.items.map(n=>`<button class="subtopic" type="button" data-point="${n}" aria-pressed="${n===i}" aria-controls="selection">${siteText(siteData.highlights[n].label)}</button>`).join(''):`<span>${siteText(item.label)}</span>`
  const program=siteData.programs.find(p=>p.slug===item.program)
  return `<div class="wrap topicContent">
  <div class="topicHeader"><div class="sectionName">${title}</div></div>
  <div class="topicColumns">
- <div class="topicText"><h2>${esc(item.question)}</h2><p>${esc(item.text)}</p>
- ${program?`<a class="programLink" href="#research/${program.slug}">Explore ${esc(program.name.toLowerCase())}</a>`:''}
+ <div class="topicText"><h2>${siteText(item.question)}</h2><p>${siteText(item.text)}</p>
+ ${program?`<a class="programLink" href="#research/${program.slug}">Explore ${siteText(program.name,plain=>esc(plain.toLowerCase()))}</a>`:''}
  ${projectBlock(item)}</div>
  ${experienceBlock(item)}
  </div></div>`
@@ -76,7 +76,7 @@ function stageButton(k){
  return `<button type="button" class="stage" data-scene="${k}" aria-controls="selection"><span>${chapters[k].title}</span></button>`
 }
 function trigger(i,cl,style=''){
- return `<button type="button" class="${cl}" style="--tone:${homeColors[i]};${style}" data-point="${i}" aria-controls="selection"><i aria-hidden="true"></i><span class="nodeLabel">${esc(siteData.highlights[i].label)}</span></button>`
+ return `<button type="button" class="${cl}" style="--tone:${homeColors[i]};${style}" data-point="${i}" aria-controls="selection"><i aria-hidden="true"></i><span class="nodeLabel">${siteText(siteData.highlights[i].label)}</span></button>`
 }
 function combinedView(){
  const marks=[[11,54],[31,43],[48,63],[64,42],[86,55]]

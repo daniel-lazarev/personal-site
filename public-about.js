@@ -13,18 +13,18 @@ function profileLogo(r,key){
 }
 function profileRow(r,preview=false){
  const roleFirst=r.section==='experience'&&r.roles.length===1
- const link=(txt,url)=>url?`<a href="${esc(url)}">${esc(txt)}</a>`:esc(txt)
+ const link=(txt,url)=>url?`<a href="${esc(url)}">${siteText(txt)}</a>`:siteText(txt)
  const org=link(r.org||'Institution',r.url)
- const roleText=role=>esc(role.title||(r.section==='education'?'Degree':'Role'))
+ const roleText=role=>siteText(role.title||(r.section==='education'?'Degree':'Role'))
  const roles=r.roles.map((role,i)=>
   (!roleFirst?`<p class="${i?'subrole':''}">${roleText(role)}</p>`:'')+
-  [role.description,role.dates].filter(Boolean).map(x=>`<p class="note">${esc(x)}</p>`).join('')).join('')
- const more=r.details?`<details><summary>${esc(r.detailsTitle||'More details')}</summary><p class="note">${esc(r.details)}</p></details>`:''
+  [role.description,role.dates].filter(Boolean).map(x=>`<p class="note">${siteText(x)}</p>`).join('')).join('')
+ const more=r.details?`<details><summary>${siteText(r.detailsTitle||'More details')}</summary><p class="note">${siteText(r.details)}</p></details>`:''
  return `<article ${preview?'':'id="profile-'+r.id+'"'}>
  ${profileLogo(r)}
  <div><h3>${roleFirst?roleText(r.roles[0]):org}</h3>${roleFirst?'<p>'+org+'</p>':''}${roles}
  ${r.linkUrl?'<p class="note">'+link(r.linkText||r.linkUrl,r.linkUrl)+'</p>':''}${more}</div>
- <div class="rowMeta">${r.dates?'<span>'+esc(r.dates)+'</span>':''}
+ <div class="rowMeta">${r.dates?'<span>'+siteText(r.dates)+'</span>':''}
 </div>
  </article>`
 }

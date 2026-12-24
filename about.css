@@ -1,5 +1,5 @@
 .rows .rowMeta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:190px}
-.rows .rowMeta span{white-space:normal;text-align:right}
+.rows .rowMeta>span{white-space:normal;text-align:right}
 .rows article>div{min-width:0;overflow-wrap:anywhere}
 .rows article .note{white-space:pre-line}
 .rows article h3 a{color:inherit}
@@ -25,7 +25,7 @@
 @media(max-width:810px){
  .rows article{grid-template-columns:60px minmax(0,1fr);gap:4px 12px}
  .rows article .rowMeta{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;max-width:none;flex-wrap:wrap}
- .rows .rowMeta span{text-align:left}
+ .rows .rowMeta>span{text-align:left}
  .group>div:first-child{margin-bottom:24px}
  .sampleRow{padding:14px 9px}
  .editwrap .viewtabs{column-gap:14px}
@@ -72,7 +72,7 @@ dialog .writingChecks{min-width:0;padding:0;border:0;margin:16px 0}
 .writingDocuments li+li{border-top:1px solid var(--rule)}
 .documentHeading{display:flex;flex-wrap:wrap;gap:3px 18px;align-items:baseline;justify-content:space-between}
 .documentHeading a{font-weight:600;min-width:0}
-.documentHeading span,.documentHeading time{font-size:.91rem;font-weight:400;white-space:nowrap}
+.documentHeading>a>span,.documentHeading time{font-size:.91rem;font-weight:400;white-space:nowrap}
 .documentHeading time,.writingDocuments p{color:var(--muted)}
 .writingDocuments p{font-size:.98rem;line-height:1.6;white-space:pre-wrap;unicode-bidi:plaintext;margin-top:4px;max-width:74ch}
 .writingDocuments p[dir=auto]{margin-inline-end:auto}

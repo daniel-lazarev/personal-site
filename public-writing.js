@@ -39,9 +39,9 @@ function paintWriting(slug,lang){
   const links=writingDocuments(files,true,l)
   const alt=l==='en'?'he':'en',item=post[l]
   writer.innerHTML=`<div class="wrap library"><div class="toolbar"><a href="#writing">All writing</a>${post[alt]?`<a href="#writing/${esc(post.id)}/${alt}">${langName[alt]}</a>`:''}</div>
-  <article class="reading" lang="${l}" dir="${l==='he'?'rtl':'ltr'}">${essayTopics(post)}<h1>${esc(item.title)}</h1>
+  <article class="reading" lang="${l}" dir="${l==='he'?'rtl':'ltr'}">${essayTopics(post)}<h1>${siteText(item.title)}</h1>
   <div class="meta">${getDate(post.date,l)}</div>
-  ${item.body.split(/\n\s*\n/).map(p=>`<p dir="auto">${esc(p)}</p>`).join('')}</article>${links}</div>`
+  ${writingBody(item.body)}</article>${links}</div>`
   return
  }
  const topic=Object.hasOwn(writingTopics,slug)?slug:''

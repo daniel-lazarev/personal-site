@@ -1,0 +1,17 @@
+/* Formulas are left-to-right islands even inside right-to-left prose. */
+.mathBlock,.mathInline,.mathSource{direction:ltr;unicode-bidi:isolate;letter-spacing:normal;word-spacing:normal;text-transform:none;font-style:normal;font-weight:400;text-indent:0;white-space:normal;overflow-wrap:normal;word-break:normal}
+.mathBlock,.mathInline{font-family:var(--serif);max-width:100%}
+.mathInline .katex{font-size:1.06em;line-height:1.25}
+.mathBlock{display:block;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;margin:.6em 0;padding:.4em 0;text-align:center}
+.mathBlock .katex-display{margin:0;min-width:max-content}
+.mathBlock .katex{font-size:1.12em;line-height:1.3}
+.mathSource{font:400 .92em/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.mathBlock .katex,.mathInline .katex{text-align:initial;white-space:normal}
+.mathBlock .katex-display>.katex{text-align:center;white-space:nowrap}
+.katex .katex-html{direction:ltr}
+:where(a,button) .katex{pointer-events:none}
+:where(.projectRow,.experienceRow,.documentHeading,.topicText,.program,.fileList,.reading,.rows,.tools,.release,.pubtext) :has(>.mathBlock){min-width:0;max-width:100%}
+:where(a,.experienceRow>span):has(>.mathBlock){display:block}
+bdi.mathOverflow{display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden;max-width:calc(100% - .6em);padding:.3em 0;white-space:nowrap;text-align:start}
+.mathOverflow .katex{white-space:nowrap}
+@media(max-width:560px){.mathBlock .katex{font-size:1em}}

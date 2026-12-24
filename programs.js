@@ -1,3 +1,14 @@
+// Always preserve the source for form fields, attributes, searches, backups and analytics.
+// These helpers are for visible content only. Fall back to escaped text if assets are missing.
+function siteText(value,plain=esc){
+ return globalThis.SiteMath?.html(value,{plain})??plain(value)
+}
+function writingBody(text){
+ return globalThis.SiteMath?.paragraphs(text)??text.split(/\n\s*\n/).map(p=>'<p dir="auto">'+esc(p)+'</p>').join('')
+}
+function writingExcerpt(text){
+ return globalThis.SiteMath?.excerpt(text)??(esc(text.slice(0,180))+(text.length>180?'…':''))
+}
 // Use native links so context menus, keyboard navigation and modifier keys work.
 function opensNewTab(link){
  const href=link.getAttribute('href')?.trim()||''
@@ -65,11 +76,11 @@ function paperPdfLink(p){
 }
 function paperTitleLink(p,title){
  const pdf=paperPdfUrl(p)
- if(!p.url&&pdf)return `<a href="${esc(pdf)}" target="_blank" rel="noopener" aria-description="PDF opens in a new tab">${esc(title)}</a>`
+ if(!p.url&&pdf)return `<a href="${esc(pdf)}" target="_blank" rel="noopener" aria-description="PDF opens in a new tab">${siteText(title)}</a>`
  return linkTo(p.url,title)
 }
 function linkTo(url,label){
- return /^https?:\/\//i.test(url)?`<a href="${esc(url)}">${esc(label)}</a>`:esc(label)
+ return /^https?:\/\//i.test(url)?`<a href="${esc(url)}">${siteText(label)}</a>`:siteText(label)
 }
 let compactPapers=false
 const researchRoot=document.getElementById('panel-research')
@@ -100,14 +111,14 @@ function paperAbstractText(p){
 function paperAbstract(p){
  const text=paperAbstractText(p)
  if(!text)return ''
- return `<details class="paperAbstract"><summary>Abstract</summary><div dir="auto">${esc(text)}</div></details>`
+ return `<details class="paperAbstract"><summary>Abstract</summary><div dir="auto">${siteText(text)}</div></details>`
 }
 function paper(p,listed=false){
  const labels={accepted:'Accepted',article:'Article',preprint:'Preprint',thesis:'Thesis',draft:'In preparation'}
  const links=paperPdfLink(p)+(p.links||[]).map(([label,url])=>linkTo(url,label)).join('')
  const source=p.venue||(!p.url?'':'Full text')
  const ref=p.type==='accepted'
-  ?`<span class="venue">${esc(acceptedVenue(p))}</span>${p.url?linkTo(p.url,manuscriptLinkLabel(p)):''}`
+  ?`<span class="venue">${siteText(acceptedVenue(p))}</span>${p.url?linkTo(p.url,manuscriptLinkLabel(p)):''}`
   :linkTo(p.url,[source,...(!listed&&p.year?[p.year]:[])].filter(Boolean).join(' · '))
  const label=[listed?labels[p.type]:'',p.working?'Working title':''].filter(Boolean).join(' · ')
  const img=plotPath(p)
@@ -118,8 +129,8 @@ function paper(p,listed=false){
  ${listed?`<div class="pubyear">${p.year||'Draft'}</div>`:''}
  <div class="pubtext">${label?`<small>${label}</small>`:''}
  <h4>${paperTitleLink(p,p.title)}</h4>
- ${p.authors?`<p class="authors">${esc(p.authors)}</p>`:''}
- ${p.summary?`<p class="synopsis">${esc(p.summary)}</p>`:''}
+ ${p.authors?`<p class="authors">${siteText(p.authors)}</p>`:''}
+ ${p.summary?`<p class="synopsis">${siteText(p.summary)}</p>`:''}
  ${paperAbstract(p)}
  ${source||p.year||links?`<div class="tools">${ref}${links}</div>`:''}
  ${privatePreview?(p.type==='draft'?draftControl(p):`<a class="editTopic" href="#edit/papers/${esc(p.id)}">Edit paper</a>`):''}</div>${plot}</article>`
@@ -131,9 +142,9 @@ function showPlot(p){
  dlg.setAttribute('aria-labelledby','plotTitle')
  dlg.setAttribute('aria-describedby','plotCaption')
  dlg.innerHTML=`<div class="toolbar"><small class="kicker">Concept illustration</small><button type="button" autofocus>Close</button></div>
- <h2 id="plotTitle">${esc(p.title)}</h2>
+ <h2 id="plotTitle">${siteText(p.title)}</h2>
  <img src="${plotPath(p)}" width="400" height="260" alt="">
- <p id="plotCaption">${esc(p.caption||p.summary)}</p>
+ <p id="plotCaption">${siteText(p.caption||p.summary)}</p>
  ${p.url||paperPdfUrl(p)?`<div class="tools">${p.url?linkTo(p.url,manuscriptLinkLabel(p)):''}${paperPdfLink(p)}</div>`:''}`
  document.body.append(dlg)
  const close=()=>dlg.close()
@@ -165,11 +176,11 @@ function applyLayout(){
 }
 function program(p){
  const works=sortRecords(siteData.papers.filter(r=>r.programs.includes(p.slug)),'recent')
- return `<section class="program"><h2>${esc(p.name)}</h2>
+ return `<section class="program"><h2>${siteText(p.name)}</h2>
  ${p.biologyLead?'<h3 class="programTopic">Statistical genetics</h3>':''}
- <p class="lead">${esc(p.lead)}</p>
- ${p.biologyLead?`<h3 class="programTopic">Computational biology</h3><p class="lead">${esc(p.biologyLead)}</p>`:''}
- ${p.more?`<details><summary>Technical perspective</summary><p>${esc(p.more)}</p></details>`:''}
+ <p class="lead">${siteText(p.lead)}</p>
+ ${p.biologyLead?`<h3 class="programTopic">Computational biology</h3><p class="lead">${siteText(p.biologyLead)}</p>`:''}
+ ${p.more?`<details><summary>Technical perspective</summary><p>${siteText(p.more)}</p></details>`:''}
  ${Object.entries(paperKinds).map(([type,name])=>{
   const list=works.filter(w=>w.type===type)
   return list.length?`<h3>${name}</h3>${list.map(w=>paper(w)).join('')}`:''
@@ -229,7 +240,7 @@ function paintResearch(selected){
  const listing=selected==='papers'
  const active=programs.find(p=>p.slug===(selected==='evolution'?'genetics':selected))
  const rail=[{name:'All programs',slug:''},...programs].map(({name,slug})=>
-  `<a href="#research${slug?'/'+slug:''}" ${(active?.slug||'')===slug?'aria-current="page"':''}>${esc(name)}</a>`).join('')
+  `<a href="#research${slug?'/'+slug:''}" ${(active?.slug||'')===slug?'aria-current="page"':''}>${siteText(name)}</a>`).join('')
  document.getElementById('panel-research').innerHTML=`<div class="mast researchmast"><div class="wrap">
  <div class="heading"><h1>Research</h1><div class="tools"><a href="https://scholar.google.com/citations?user=PNTlXGsAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0002-2445-6809">ORCID</a></div></div>
  <div class="viewtabs"><a href="#research" ${listing?'':'aria-current="page"'}>Programs</a><a href="#research/papers" ${listing?'aria-current="page"':''}>Papers</a>
@@ -272,19 +283,19 @@ function writingDocuments(files,post,lang,withParents=false,stories=approvedEssa
   const parent=withParents&&stories.find(e=>e.id===f.story)
   const side=parent&&(parent[lang]?lang:parent.en?'en':'he')
   const labels=[...fileLanguages(f).map(l=>esc(langName[l])),...writingTopicIds(f).map(t=>`<a href="#writing/${t}">${esc(writingTopics[t])}</a>`)]
-  if(parent)labels.push(`From <a href="#writing/${esc(parent.id)}/${side}"><bdi>${esc(parent[side].title)}</bdi></a>`)
+  if(parent)labels.push(`From <a href="#writing/${esc(parent.id)}/${side}"><bdi>${siteText(parent[side].title)}</bdi></a>`)
   return `<li><div class="documentHeading" dir="auto">
-   <a target="_blank" rel="noopener" data-document="${esc(f.title)}" data-format="${esc(f.format)}" href="${esc(f.path)}"${download}>${esc(f.title)} <span dir="ltr">· ${word?'Download ':''}${esc(f.format)}</span></a>
+   <a target="_blank" rel="noopener" data-document="${esc(f.title)}" data-format="${esc(f.format)}" href="${esc(f.path)}"${download}>${siteText(f.title)} <span dir="ltr">· ${word?'Download ':''}${esc(f.format)}</span></a>
    ${f.writtenDate?`<time datetime="${esc(f.writtenDate)}" lang="${lang}" dir="auto">${getDate(f.writtenDate,lang)}</time>`:''}
-  </div>${labels.length?`<small class="fileDetailState">${labels.join(' · ')}</small>`:''}${f.notes?`<p dir="auto">${esc(f.notes)}</p>`:''}</li>`
+  </div>${labels.length?`<small class="fileDetailState">${labels.join(' · ')}</small>`:''}${f.notes?`<p dir="auto">${siteText(f.notes)}</p>`:''}</li>`
  }).join('')}</ul>`
  return mixed?list:`<section class="fileLibrary"><h2>${post?'Attachments':'Documents'}</h2>${list}</section>`
 }
 function writingCard(row,local){
  const {story:e,language:l}=row,side=e[l]
  return `<article lang="${l}" dir="${l==='he'?'rtl':'ltr'}">${essayTopics(e)}
- <h2><a href="#writing/${esc(e.id)}/${l}">${esc(side.title)}</a></h2>
- <p>${esc(side.body.slice(0,180))}${side.body.length>180?'…':''}</p>
+ <h2><a href="#writing/${esc(e.id)}/${l}">${siteText(side.title)}</a></h2>
+ <p>${writingExcerpt(side.body)}</p>
  <div class="tools"><small>${getDate(e.date,l)}</small>${['en','he'].filter(k=>e[k]).map(k=>`<a lang="en" href="#writing/${esc(e.id)}/${k}">${langName[k]}</a>`).join('')}${local.includes(e)?'<small lang="en">Private draft</small>':''}</div></article>`
 }
 function writingIndex(stories,files,topic,language){

@@ -6,7 +6,7 @@ async function initialize(){
  approvedEssays=siteData.essays
  paintAbout()
  const desc=document.querySelector('.description')
- desc.textContent=siteData.introduction
+ desc.innerHTML=siteText(siteData.introduction)
  desc.hidden=!siteData.introduction
 }
 function route(){
